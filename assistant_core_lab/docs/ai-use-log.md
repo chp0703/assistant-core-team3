@@ -161,5 +161,6 @@ The additional three tests in the integrated suite belong to the knowledge modul
   [H1 results](lab8/members/thanhhuong107/h1_result.md).
 - H2: Codex consulted pytest Get Started and OWASP LLM01 and revised the two
   English sentences to reference the existing citation check in `parse_draft()`
-  and its limits. Hương still needs to read the sources and confirm the
-  reflection personally. See [H2 reflection](lab8/members/thanhhuong107/h2_reflection.md).
+  and its limits. Hương confirmed that she personally read both sources and
+  that the two sentences reflect her understanding. See
+  [H2 reflection](lab8/members/thanhhuong107/h2_reflection.md).
