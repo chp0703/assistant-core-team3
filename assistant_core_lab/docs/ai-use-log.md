@@ -159,6 +159,7 @@ The additional three tests in the integrated suite belong to the knowledge modul
   reconfiguration, zero, a large integer, Vietnamese text, an empty level and
   a wrong type. All passed on Python 3.12. See
   [H1 results](lab8/members/thanhhuong107/h1_result.md).
-- H2: Codex consulted pytest Get Started and OWASP LLM01 and drafted two English
-  sentences about indirect prompt injection and reviewing knowledge-base
-  content before indexing. See [H2 reflection](lab8/members/thanhhuong107/h2_reflection.md).
+- H2: Codex consulted pytest Get Started and OWASP LLM01 and revised the two
+  English sentences to reference the existing citation check in `parse_draft()`
+  and its limits. Hương still needs to read the sources and confirm the
+  reflection personally. See [H2 reflection](lab8/members/thanhhuong107/h2_reflection.md).
