@@ -33,4 +33,29 @@ The regression test is `test_thesis_registration_with_118_credits_is_not_eligibl
 
 - Fail before: isolated `0924621` snapshot, `1 failed`; the answer began with `According to` instead of the required conclusion.
 - Pass after: current branch, `tests/test_my_regressions.py` completed with `4 passed`.
-- Related commit/PR: pending publication from `feat/lab08-regression-kent`; no identifier is claimed before it exists.
+- Related commit/PR: `f89fa266b63e46e4560327925cc2357fe33a462a`, merged in PR #91.
+
+## Regression coverage enhancement
+
+The validation was extended after PR #91 to cover inputs that the original integer search could misread:
+
+| Input | Behavior before enhancement | Improved behavior |
+|---|---|---|
+| `thesis with -120 credits` | Interpreted as positive `120` credits | Uses the grounded retrieval fallback without an eligibility conclusion |
+| `thesis with 119.120 credits` | Partially extracted `120` credits | Uses the grounded retrieval fallback without an eligibility conclusion |
+| `Thesis requires 120 credits, but I have 118 credits` | Silently used the first count, `120` | Treats multiple credit counts as ambiguous and uses the grounded retrieval fallback |
+
+The enhanced parser requires exactly one unsigned integer attached to `credit` or `credits`. Signed, fractional and multiple values do not produce a deterministic eligibility comparison. The fallback still returns the retrieved handbook passage and its citation rather than inventing a conclusion.
+
+The following tests in `tests/test_rag_answerer.py` cover the enhancement:
+
+- `test_thesis_credit_boundaries_use_retrieved_rule_and_preserve_citation` verifies values below, equal to and above a retrieved 130-credit threshold with a retrieved 2.5 GPA requirement.
+- `test_invalid_or_ambiguous_thesis_credits_use_grounded_retrieval_fallback` verifies negative, fractional and multiple-count inputs.
+- `test_thesis_clarification_is_preserved_when_provider_degrades` verifies the degraded retrieval path.
+
+Existing tests continue to cover retrieval-only responses, citations, weak-evidence abstention, privacy and the three original Week-7 regressions.
+
+- Enhancement fail before: focused tests against the PR #91 implementation completed with `3 failed, 4 passed`; all three invalid or ambiguous inputs produced a misleading 120-credit conclusion.
+- Enhancement pass after: the same focused selection completed with `7 passed`.
+- Current verification on Python 3.12.13: `tests/test_my_regressions.py` — `4 passed`; `tests/test_h1_kent.py` — `9 passed`; `tests/test_rag_answerer.py` — `32 passed`; full `tests practice` suite — `463 passed, 1 warning`; Ruff — passed; official red-team suite — `12/12 passed`.
+- Enhancement tracking: Issue #92 and PR #93.
