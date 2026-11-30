@@ -164,3 +164,22 @@ The additional three tests in the integrated suite belong to the knowledge modul
   and its limits. Hương confirmed that she personally read both sources and
   that the two sentences reflect her understanding. See
   [H2 reflection](lab8/members/thanhhuong107/h2_reflection.md).
+
+## 2026-11-30 — Hiển (`AIVIETNAM-AIO-TheHien`): Lab 08 H1/H2
+
+- AI provenance: Gemini 4 Hydrogen generated the Lab 07 implementation of
+  `format_sources()` in `ui/logic.py` through Antigravity CLI. The function was
+  introduced in [commit `e9d1814`](https://github.com/chp0703/assistant-core-team3/commit/e9d1814b294f5e63f6d9a2d1d1d4af01d8a64110)
+  in [PR #70](https://github.com/chp0703/assistant-core-team3/pull/70).
+- Lab 08 assistance: Antigravity generated test examples from a generic
+  specification. Codex adapted them into `tests/test_h1_hien.py` and ran the
+  checks.
+- Verification: on Python 3.13.14, `python -m pytest -q -p no:cacheprovider tests/test_h1_hien.py`
+  passed all six tests both before and after G1. The cases covered empty entries,
+  the string ID `"0"`, 1,000 records, Vietnamese text and two invalid input types.
+  The Lab 07 implementation was retained. See the
+  [H1 report](lab8/members/AIVIETNAM-AIO-TheHien/h1_result.md).
+- H2: The reflection describes an indirect prompt injection in a retrieved
+  handbook passage and explains how the citation validator rejects a draft
+  that cites a source outside the retrieved set. [H2 reflection](lab8/members/AIVIETNAM-AIO-TheHien/h2_reflection.md)
+  matches the wording introduced in `d3dc6de` and cherry-picked in `1d2bb30`.
