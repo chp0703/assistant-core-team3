@@ -58,4 +58,4 @@ Existing tests continue to cover retrieval-only responses, citations, weak-evide
 - Enhancement fail before: focused tests against the PR #91 implementation completed with `3 failed, 4 passed`; all three invalid or ambiguous inputs produced a misleading 120-credit conclusion.
 - Enhancement pass after: the same focused selection completed with `7 passed`.
 - Current verification on Python 3.12.13: `tests/test_my_regressions.py` — `4 passed`; `tests/test_h1_kent.py` — `9 passed`; `tests/test_rag_answerer.py` — `32 passed`; full `tests practice` suite — `463 passed, 1 warning`; Ruff — passed; official red-team suite — `12/12 passed`.
-- Enhancement tracking: Issue #92; the new pull request is recorded after publication.
+- Enhancement tracking: Issue #92 and PR #93.
