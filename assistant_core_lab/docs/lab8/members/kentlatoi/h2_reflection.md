@@ -1,0 +1,1 @@
+I never thought that prompt injection could trick the assistant into using a fake tuition rate. Our injection guard and fixed tuition rates help prevent this, although some new attacks may still get through.
