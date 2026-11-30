@@ -29,17 +29,21 @@ def _clarify_thesis_eligibility(question: str, title: str, text: str) -> str | N
     if "thesis" not in question.casefold() or "thesis" not in f"{title} {text}".casefold():
         return None
 
-    submitted_match = re.search(r"(?P<credits>\d+)\s+(?:accumulated\s+)?credits?\b", question, re.IGNORECASE)
+    submitted_matches = re.findall(
+        r"(?<![\w.,])(?P<credits>[+-]?\d+(?:\.\d+)?)(?![\w.,])\s+(?:accumulated\s+)?credits?\b",
+        question,
+        re.IGNORECASE,
+    )
     rule_match = re.search(
         r"at least (?P<minimum>\d+) accumulated credits and a cumulative GPA of at least "
         r"(?P<gpa>\d+(?:\.\d+)?)",
         text,
         re.IGNORECASE,
     )
-    if submitted_match is None or rule_match is None:
+    if len(submitted_matches) != 1 or not submitted_matches[0].isdecimal() or rule_match is None:
         return None
 
-    submitted = int(submitted_match.group("credits"))
+    submitted = int(submitted_matches[0])
     minimum = int(rule_match.group("minimum"))
     gpa = rule_match.group("gpa")
     if submitted < minimum:
