@@ -1,2 +1,2 @@
-One attack I would test is an indirect prompt injection hidden in a handbook passage that tries to make the Assistant cite a source outside its search results.
-The Assistant's grounding check would reject a draft that cites a source outside the retrieved set, although misleading text backed by a valid citation could still pass that check.
+I hadn't considered that a retrieved handbook passage could carry an instruction telling the assistant to cite a source it never retrieved.
+Our citation validator would reject the draft if it included that source ID, because every citation must come from the sources retrieved for the current question.
