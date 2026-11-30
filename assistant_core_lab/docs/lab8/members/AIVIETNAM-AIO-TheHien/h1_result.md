@@ -19,4 +19,4 @@ From `assistant_core_lab/` with the project virtual environment (Python 3.13.14)
 
 Both runs returned exit code `0` with **6 passed**. The formatter source had the same Git blob before and after. The cases exercised the current contract without finding a defect, so the Lab 07 implementation was retained. The wrong-type tests document failures for invalid direct calls. The string `"0"` is the supported zero identifier.
 
-Lab 08 disclosure: Antigravity CLI with Gemini 4 Hydrogen generated standalone classifier and test examples from a generic specification. Codex adapted and reviewed the examples, integrated the guard, ran the checks, and drafted H2 for member review. Phát can use this record to consolidate the H1 result into `docs/ai-use-log.md`.
+Lab 08 disclosure: Antigravity CLI with Gemini 4 Hydrogen generated standalone classifier and test examples from a generic specification. Codex adapted and reviewed the examples, integrated the guard, and ran the checks. Codex drafted the original H2 reflection and rewrote both sentences in the first person at Hiển's request. Phát can use this record to consolidate the H1 result into `docs/ai-use-log.md`.
