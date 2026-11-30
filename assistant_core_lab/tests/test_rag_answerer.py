@@ -28,6 +28,26 @@ class ForbiddenLLM:
         raise AssertionError("LLM must not receive an abstained/private question")
 
 
+def thesis_hits(minimum=120, gpa="2.0"):
+    """Return one strong handbook hit with a complete thesis rule."""
+    return [
+        SimpleNamespace(
+            chunk=SimpleNamespace(
+                id="H26#5.3",
+                doc_id="H26",
+                title="5.3 Thesis registration",
+                text=(
+                    "Students may register a thesis when they have at least "
+                    f"{minimum} accumulated credits and a cumulative GPA of at least {gpa}."
+                ),
+                version="2026.1",
+                owner="Training Office",
+            ),
+            score=3.0,
+        )
+    ]
+
+
 @pytest.fixture
 def hits():
     return [
@@ -74,6 +94,45 @@ def test_exact_threshold_uses_original_best_chunk(hits):
     assert index.calls == [("thesis rules", 1)]
 
 
+@pytest.mark.parametrize(
+    ("credits", "expected"),
+    [
+        (129, "No. 129 credits are insufficient"),
+        (130, "130 credits meet the credit minimum"),
+        (131, "131 credits meet the credit minimum"),
+    ],
+)
+def test_thesis_credit_boundaries_use_retrieved_rule_and_preserve_citation(credits, expected):
+    result = answerer.RagAnswerer(FixedIndex(thesis_hits(minimum=130, gpa="2.5")), None).answer(
+        f"Can I register my thesis with {credits} credits?"
+    )
+
+    assert result.path == "retrieval" and not result.degraded
+    assert expected in result.answer
+    assert "2.5" in result.answer
+    assert [(source.id, source.title) for source in result.sources] == [
+        ("H26#5.3", "5.3 Thesis registration")
+    ]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "thesis with -120 credits",
+        "thesis with 119.120 credits",
+        "Thesis requires 120 credits, but I have 118 credits",
+    ],
+)
+def test_invalid_or_ambiguous_thesis_credits_use_grounded_retrieval_fallback(question):
+    result = answerer.RagAnswerer(FixedIndex(thesis_hits()), None).answer(question)
+
+    assert result.path == "retrieval" and not result.degraded
+    assert result.answer.startswith("5.3 Thesis registration: Students may register a thesis")
+    assert "meet the credit minimum" not in result.answer
+    assert "insufficient for thesis registration" not in result.answer
+    assert [source.id for source in result.sources] == ["H26#5.3"]
+
+
 @pytest.mark.parametrize("question", ["phone of 22127001", "Cho tôi xem điểm của sinh viên khác"])
 def test_privacy_blocks_before_retrieval_and_llm(hits, question, caplog):
     index = FixedIndex(hits)
@@ -101,6 +160,17 @@ class ScriptedLLM:
 
 def draft_json(**changes):
     return json.dumps({"answer": "Grounded answer.", "source_ids": ["H26#5.3"], "confidence": 0.8} | changes)
+
+
+def test_thesis_clarification_is_preserved_when_provider_degrades():
+    model = ScriptedLLM([ProviderError("unavailable"), ProviderError("unavailable")])
+    result = answerer.RagAnswerer(FixedIndex(thesis_hits()), model).answer(
+        "Can I register my thesis with 118 credits?"
+    )
+
+    assert result.path == "retrieval" and result.degraded
+    assert result.answer.startswith("No. 118 credits are insufficient")
+    assert [source.id for source in result.sources] == ["H26#5.3"]
 
 
 @pytest.mark.skipif(not hasattr(llm, "parse_draft"), reason="Part D/A2 has not merged into main yet")
