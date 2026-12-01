@@ -36,12 +36,20 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     response = service.handle(msg)
     if args.json:
-        print(response.model_dump_json())
+        _write(response.model_dump_json())
         return 0
-    print(response.answer)
-    for source in response.sources:
-        print(f"(source: {source.id} - {source.title})")
+    lines = [response.answer, *(f"(source: {source.id} - {source.title})" for source in response.sources)]
+    _write("\n".join(lines))
     return 0
+
+
+def _write(text: str) -> None:
+    """Print to stdout, switching to UTF-8 only if its encoding cannot hold the text."""
+    try:
+        print(text)  # one write, so a failed attempt leaves no partial or mixed-encoding output
+    except UnicodeEncodeError:
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(text)
 
 
 if __name__ == "__main__":

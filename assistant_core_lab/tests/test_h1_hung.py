@@ -4,7 +4,9 @@ test_cli.py already runs the CLI as a subprocess. These tests call main() direct
 service, so they can also check what the service received and whether it was built at all.
 """
 
+import io
 import json
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -95,3 +97,37 @@ def test_normal_message_prints_answer_and_sources_but_no_secrets(service, settin
     assert "Register at 120 credits." in out and "S1" in out and err == ""
     for secret in (settings.api_admin_key, settings.session_salt):
         assert secret not in out + err
+
+
+def cp1252_stdout(monkeypatch) -> io.BytesIO:
+    """Stand in for output redirected on a Windows machine that uses cp1252."""
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252", newline="\n"))
+    return raw
+
+
+@pytest.mark.parametrize("flags", [[], ["--json"]], ids=["text", "json"])
+def test_text_outside_cp1252_is_written_as_utf8_instead_of_crashing(service, monkeypatch, flags):
+    # The first line fits cp1252 and the source line does not: the output must not mix encodings.
+    service.handle.return_value = Response(
+        answer="Café", intent=Intent.RULE, sources=[Source(id="S1", title="Quy định học phí")]
+    )
+    raw = cp1252_stdout(monkeypatch)
+
+    assert cli.main(["hi", *flags]) == 0
+
+    sys.stdout.flush()
+    out = raw.getvalue().decode("utf-8")
+    assert "Café" in out and "Quy định học phí" in out
+
+
+def test_text_that_fits_cp1252_keeps_the_console_encoding(service, monkeypatch):
+    service.handle.return_value = Response(
+        answer="Café", intent=Intent.RULE, sources=[Source(id="S1", title="Thesis")]
+    )
+    raw = cp1252_stdout(monkeypatch)
+
+    assert cli.main(["hi"]) == 0
+
+    sys.stdout.flush()
+    assert raw.getvalue() == "Café\n(source: S1 - Thesis)\n".encode("cp1252")

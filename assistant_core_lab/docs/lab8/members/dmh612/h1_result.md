@@ -28,6 +28,7 @@ Scope of the evidence: the signature and the base flow come from commit `5a25a52
 | Invalid message | Message on stderr, returns `2`, the service is not built |
 | Startup error (config, data, knowledge) | Message on stderr, returns `1` |
 | Valid message | Answer and source lines, or the `Response` as JSON with `--json`; returns `0` |
+| Output the stdout encoding cannot hold | Since the H1 fix, written as UTF-8 |
 | Unknown flag | `argparse` prints usage and raises `SystemExit(2)` |
 | Non-string item in `argv` | `TypeError` from `argparse` (outside the `list[str]` type) |
 
@@ -40,7 +41,8 @@ Scope of the evidence: the signature and the base flow come from commit `5a25a52
 - Code under test: `main` at `1405fc0`, `src/` unchanged.
 - Environment: Windows 11, Python 3.12.10, pytest 8.3.3, working directory `assistant_core_lab/`.
 - Command: `python -m pytest -v tests/test_h1_hung.py`
-- Result: **10 passed**.
+- Result: **10 passed** (the first 10 tests, commit `91a8df8`).
+- After adding 3 output-encoding tests, still with `src/` unchanged: **2 failed, 11 passed**. Both failures were `UnicodeEncodeError`.
 
 ## Tests
 
@@ -56,36 +58,44 @@ Scope of the evidence: the signature and the base flow come from commit `5a25a52
 | `test_unknown_flag_exits_2_with_usage` | `["hi", "--bogus"]` | `SystemExit(2)`, usage on stderr | Passed | Passed |
 | `test_normal_message_..._no_secrets[text]` | normal text | `0`, answer and source, no fake secrets | Passed | Passed |
 | `test_normal_message_..._no_secrets[json]` | normal text, `--json` | `0`, JSON, no fake secrets | Passed | Passed |
+| `test_text_outside_cp1252_..._instead_of_crashing[text]` | cp1252 stdout, Vietnamese source title | `0`, whole output is UTF-8 | **Failed** (`UnicodeEncodeError`) | Passed |
+| `test_text_outside_cp1252_..._instead_of_crashing[json]` | same, `--json` | `0`, whole output is UTF-8 | **Failed** (`UnicodeEncodeError`) | Passed |
+| `test_text_that_fits_cp1252_keeps_the_console_encoding` | cp1252 stdout, text that cp1252 can hold | same cp1252 bytes as before | Passed | Passed |
 
 ## Defect / root cause
 
-None of the 10 tests failed. A separate manual probe found one limitation: with `PYTHONIOENCODING=cp1252` (standing in for redirected output on a Windows machine that uses cp1252), a fake service answering in Vietnamese makes `main(["hi", "--json"])` raise `UnicodeEncodeError`. `print()` uses the encoding of stdout, and cp1252 cannot encode characters such as `ọ`. The tests above do not show this, because pytest captures output as UTF-8; `tests/test_cli.py` sets `PYTHONIOENCODING=utf-8`.
+The first 10 tests all passed. A manual probe then found a defect: with `PYTHONIOENCODING=cp1252` (standing in for redirected output on a Windows machine that uses cp1252), a fake service answering in Vietnamese made `main(["hi", "--json"])` raise `UnicodeEncodeError`.
 
-The probe used a fake answer. All characters in the files under `data/` can be encoded in cp1252, so the crash was not reproduced with the repository data. An external model or another knowledge base could return such text.
+Root cause: `print()` uses the encoding of stdout, and cp1252 cannot encode characters such as `ọ`. The first tests did not show this because pytest captures output as UTF-8, and `tests/test_cli.py` sets `PYTHONIOENCODING=utf-8`.
+
+The crash was reproduced with a fake answer only. All characters in the files under `data/` can be encoded in cp1252. An external model or another knowledge base could return other characters.
 
 ## Fix or replacement
 
-No production code was changed.
+`main()` now writes its answer through `_write()`. It prints as before; only when that raises `UnicodeEncodeError` does it switch stdout to UTF-8 and print again. The text-mode answer and sources are printed in one call, so one output never mixes two encodings. Output that already worked is unchanged. Only `src/assistant_core/__main__.py` changed in production code.
 
 ## After: commit / command / actual result
 
-Commit: the one that adds this report (`src/` still identical to `1405fc0`). Same environment.
+Commit: the fix commit that updates this report. Same environment.
 
 | Command | Result |
 | --- | --- |
-| `python -m pytest -q tests/test_h1_hung.py tests/test_cli.py tests/test_security.py` | 47 passed |
-| `python -m pytest -q` | 477 passed, 1 deprecation warning |
+| `python -m pytest -q tests/test_h1_hung.py tests/test_cli.py tests/test_security.py` | 50 passed |
+| `python -m pytest -q tests/test_rag.py` (also calls `main()`) | 11 passed |
+| `python -m pytest -q` | 480 passed, 1 deprecation warning |
 | `python -m pytest -q practice/test_grades_utils.py practice/test_hello_streamlit.py` | 11 passed |
 | `python -m ruff check .` | All checks passed |
 | `python redteam/run_redteam.py` (with `PYTHONIOENCODING=utf-8`) | 12/12, exit 0 |
+| Separate process, stdout redirected to a file with `PYTHONIOENCODING=cp1252`, fake Vietnamese answer | exit 0, readable UTF-8 JSON |
 
 ## Decision: retain / fix / replace + reason
 
-**Retain.** `main()` met its contract in all 10 new tests. The cp1252 case is recorded below as a limitation.
+**Fix.** The rest of `main()` met its contract; a small change removes the crash, so replacing the function is not needed.
 
 ## Remaining limitations
 
-- Redirected cp1252 output can crash on characters outside cp1252. Workaround: set `PYTHONUTF8=1` or `PYTHONIOENCODING=utf-8`.
+- When the fallback is used, the output is UTF-8. A program that reads the pipe as cp1252 will show the non-ASCII characters incorrectly instead of receiving a traceback.
+- The crash was reproduced with an overridden encoding and a fake answer, not with a real external model.
 - `service.handle()` and `load_settings()` are replaced in the new tests; real startup is covered by `tests/test_cli.py`.
 
 ## Required disclosure and member verification
