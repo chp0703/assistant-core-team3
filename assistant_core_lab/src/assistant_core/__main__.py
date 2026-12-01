@@ -14,6 +14,9 @@ from assistant_core.service import create_service
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Set one encoding before anything is written: a Windows default such as cp1252 cannot hold every answer.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Ask the study assistant.")
     parser.add_argument("text", nargs="+", help="A message of 1 to 2000 characters.")
     parser.add_argument("--session-id", default="local", help="A non-sensitive session identifier.")
