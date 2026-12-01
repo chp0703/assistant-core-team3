@@ -108,4 +108,4 @@ Commit: the fix commit that updates this report. Same environment.
 
 `tests/test_h1_hung.py`, `tests/test_security.py`, the `__main__.py` fix and this report were prepared with AI assistance (Claude Code). The results above come from commands that were actually run.
 
-- [ ] Hùng has read the tests and this report, re-run the commands and confirmed the provenance statement.
+- [x] Hùng has read the tests and this report, re-run the commands and confirmed the provenance statement.

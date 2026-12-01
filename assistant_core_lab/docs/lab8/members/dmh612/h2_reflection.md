@@ -1,6 +1,4 @@
-In multimodal injection, an attacker hides instructions inside an image sent with normal text, which can push the model into unwanted actions depending on its tools and permissions.
+In a multilingual or obfuscated prompt injection, an attacker writes instructions in another language or hides them with encoding like Base64 to bypass filters and push the model into unwanted behavior.
 
 
-
-Using repr=False keeps secret fields hidden when printing the config object, but it does not stop a leak if code prints settings.llm\_api\_key directly.
-
+In this project, service.py stops and returns a refusal when guard.py matches input against its fixed English regex patterns, so the guard can miss instructions in other languages or obfuscated text.
