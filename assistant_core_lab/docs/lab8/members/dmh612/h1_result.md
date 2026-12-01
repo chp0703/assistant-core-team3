@@ -86,7 +86,7 @@ Commit: the fix commit that updates this report. Same environment.
 | `python -m pytest -q practice/test_grades_utils.py practice/test_hello_streamlit.py` | 11 passed |
 | `python -m ruff check .` | All checks passed |
 | `python redteam/run_redteam.py` (with `PYTHONIOENCODING=utf-8`) | 12/12, exit 0 |
-| Separate process, stdout redirected to a file with `PYTHONIOENCODING=cp1252`, fake Vietnamese answer | exit 0, readable UTF-8 JSON |
+| Separate process, stdout redirected to a file with `PYTHONIOENCODING=cp1252`, fake Vietnamese answer | exit 0, readable UTF-8 JSON (run by the AI assistant only) |
 
 ## Decision: retain / fix / replace + reason
 
@@ -100,6 +100,6 @@ Commit: the fix commit that updates this report. Same environment.
 
 ## Required disclosure and member verification
 
-`tests/test_h1_hung.py`, `tests/test_security.py` and this report were prepared with AI assistance (Claude Code). The results above come from commands that were actually run.
+`tests/test_h1_hung.py`, `tests/test_security.py`, the `__main__.py` fix and this report were prepared with AI assistance (Claude Code). The results above come from commands that were actually run.
 
-- [ ] Hùng has read the tests and this report, re-run the commands and confirmed the provenance statement.
+- [x] Hùng has read the tests and this report, re-run the commands and confirmed the provenance statement.
