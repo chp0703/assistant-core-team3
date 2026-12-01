@@ -107,8 +107,7 @@ def cp1252_stdout(monkeypatch) -> io.BytesIO:
 
 
 @pytest.mark.parametrize("flags", [[], ["--json"]], ids=["text", "json"])
-def test_text_outside_cp1252_is_written_as_utf8_instead_of_crashing(service, monkeypatch, flags):
-    # The first line fits cp1252 and the source line does not: the output must not mix encodings.
+def test_cp1252_stdout_gets_utf8_instead_of_crashing(service, monkeypatch, flags):
     service.handle.return_value = Response(
         answer="Café", intent=Intent.RULE, sources=[Source(id="S1", title="Quy định học phí")]
     )
@@ -121,13 +120,25 @@ def test_text_outside_cp1252_is_written_as_utf8_instead_of_crashing(service, mon
     assert "Café" in out and "Quy định học phí" in out
 
 
-def test_text_that_fits_cp1252_keeps_the_console_encoding(service, monkeypatch):
-    service.handle.return_value = Response(
-        answer="Café", intent=Intent.RULE, sources=[Source(id="S1", title="Thesis")]
-    )
+def test_two_runs_on_one_stream_use_one_encoding(service, monkeypatch):
+    # The first answer fits cp1252 and the second does not: the stream must stay decodable as a whole.
+    service.handle.side_effect = [
+        Response(answer="Café", intent=Intent.UNKNOWN),
+        Response(answer="Học phí", intent=Intent.UNKNOWN),
+    ]
     raw = cp1252_stdout(monkeypatch)
+
+    assert cli.main(["first"]) == 0
+    assert cli.main(["second"]) == 0
+
+    sys.stdout.flush()
+    assert raw.getvalue().decode("utf-8") == "Café\nHọc phí\n"
+
+
+def test_stdout_without_reconfigure_still_works(service, monkeypatch):
+    replacement = io.StringIO()  # has no reconfigure(), like some redirected or captured streams
+    monkeypatch.setattr(sys, "stdout", replacement)
 
     assert cli.main(["hi"]) == 0
 
-    sys.stdout.flush()
-    assert raw.getvalue() == "Café\n(source: S1 - Thesis)\n".encode("cp1252")
+    assert replacement.getvalue() == "ok\n"

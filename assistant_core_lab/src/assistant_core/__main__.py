@@ -14,6 +14,9 @@ from assistant_core.service import create_service
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Set one encoding before anything is written: a Windows default such as cp1252 cannot hold every answer.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Ask the study assistant.")
     parser.add_argument("text", nargs="+", help="A message of 1 to 2000 characters.")
     parser.add_argument("--session-id", default="local", help="A non-sensitive session identifier.")
@@ -36,20 +39,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     response = service.handle(msg)
     if args.json:
-        _write(response.model_dump_json())
+        print(response.model_dump_json())
         return 0
-    lines = [response.answer, *(f"(source: {source.id} - {source.title})" for source in response.sources)]
-    _write("\n".join(lines))
+    print(response.answer)
+    for source in response.sources:
+        print(f"(source: {source.id} - {source.title})")
     return 0
-
-
-def _write(text: str) -> None:
-    """Print to stdout, switching to UTF-8 only if its encoding cannot hold the text."""
-    try:
-        print(text)  # one write, so a failed attempt leaves no partial or mixed-encoding output
-    except UnicodeEncodeError:
-        sys.stdout.reconfigure(encoding="utf-8")
-        print(text)
 
 
 if __name__ == "__main__":
