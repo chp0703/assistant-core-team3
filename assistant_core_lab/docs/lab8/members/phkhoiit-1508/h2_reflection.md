@@ -1,0 +1,1 @@
+One attack I had not thought of is indirect prompt injection, where a retrieved handbook passage itself contains a hidden instruction. Our grounding check and code-only fee calculation limit the damage, but our input guard only reads the user's message and cannot detect such text.
