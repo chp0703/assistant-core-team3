@@ -48,3 +48,9 @@ jobs:
       - name: Run Lab 07 warm-up tests (U1-U4)
         working-directory: assistant_core_lab/practice
         run: python -m pytest -q test_hello_streamlit.py
+
+      - name: Run Lab 08 seeded-practice tests (B1-B3)
+        run: python -m pytest -q practice/test_grades_utils.py
+
+      - name: Run official Lab 08 red-team cases
+        run: python redteam/run_redteam.py

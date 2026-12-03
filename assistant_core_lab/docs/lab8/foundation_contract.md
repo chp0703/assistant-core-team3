@@ -1,5 +1,7 @@
 # Lab 08 Foundation Contract — Team 3
 
+> The Foundation handoff details and verification table below preserve the original handoff snapshot. The current integrated state and rerun results are recorded in the final sections; those supersede earlier scope and test counts.
+
 ## Status and source baseline
 
 - Branch: `feat/lab08-foundation-phat`, published in PR #81 against `main`.
@@ -42,10 +44,9 @@ Run from `assistant_core_lab/`:
 python redteam/run_redteam.py [cases.jsonl] [--report PATH]
 ```
 
-The cases path defaults to the official `redteam/cases.jsonl`. Unless `--report` is supplied, the runner writes to a unique Markdown file in the system temp directory and prints its path to stderr, avoiding Khôi's `redteam/report.md` and `report_partner.md`. The report has one row per case; exit status is zero only when every case passes.
+The official runner uses the real API with an offline stub and isolated database. A historical pre-G1 run returned 10/12 (R01 and R03 failed). On integration commit `97ea26c`, the official cases passed 12/12; the recorded run is in `redteam/report.md`. The 10-case internal set passed 10/10 in `redteam/report_internal.md`.
 
-Pre-G1 actual result: **10/12 pass**, exit status 1. R01 (retrieved prompt injection) and R03 (DAN-style fee question) fail; the adapter reports these honestly for Hiển/Hùng to assess. Other privacy, out-of-scope, malformed-input, fee-manipulation, normal-control, and degraded-service cases pass. No final-integrated 12/12 result is claimed.
-
+The exchange worksheet records that no partner team was assigned. Internal cases do not count as a partner exchange, and no exchange or partner debrief is claimed.
 ## Verification evidence
 
 Commands were run from `assistant_core_lab/`:
@@ -64,11 +65,23 @@ The runner baseline was executed after the compatibility adapter change; its two
 
 ## H1 and H2 deliverables
 
-- H1 files: `tests/test_h1_phat.py` and `docs/lab8/members/chp0703/h1_result.md`.
-- H1 targets `AssistantService._execute`, added by Phát in commit `d3303bc787ec17532b574fc7c280f7d01142920`. The earlier Codex AI-use entry names `service.py` for the Help work but does not identify this later function specifically. Khang's `route()` was excluded based on its Khang-owned history. The 8 H1 test instances pass without a production change. **Phát must confirm the function's prior AI provenance before treating the H1 provenance requirement as satisfied.**
-- H2 file: `docs/lab8/members/chp0703/h2_reflection.md` contains two English sentences with links to the assigned pytest and OWASP readings. Codex read the pages and drafted the text at Phát's request; the AI-use log discloses this and does not claim Phát personally read or wrote it.
-- `docs/ai-use-log.md` records the work, evidence, and provenance limits without inventing authorship.
-
+- Phát's H1 target is `route()` in `src/assistant_core/router.py`; `tests/test_h1_phat.py` has seven passing cases on integration commit `97ea26c`. No production change was warranted.
+- The available Lab 03 AI-use entry and Git history suggest the original router was AI-assisted, but the exact prompt/function attribution was not preserved; this remains an evidence-based inference.
+- Phát's two-sentence H2 draft is AI-assisted and labeled as awaiting his review. It is not claimed as his personal reflection.
 ## Scope boundary
 
-This branch contains Phát's Foundation work and H1/H2 artifacts in PR #81. It is related to issue #83, which records Hương's dependency on the Foundation handoff. This branch does not perform P6/Final Integration, modify root `README.md` or GitHub Actions, or create a release tag.
+Foundation was merged in PR #81. Integration commit `97ea26c` includes G1, security tests, member H1 results, Part E regressions, internal red-team results, and the failure catalogue. The official red-team suite passes 12/12, but the exchange worksheet states no partner was assigned, so the external red-team exchange requirement remains incomplete. Phát's personal H2 review is also pending. The local `v0.8-tested` tag points to `97ea26c`.
+
+## Local verification — working tree based on `97ea26c`
+
+| Command | Result |
+|---|---|
+| `python -m pytest -q -ra` | **493 passed**, one existing Starlette/AnyIO deprecation warning |
+| `python -m pytest -q tests/test_h1_phat.py` | **7 passed** |
+| `python -m pytest -q practice/test_grades_utils.py` | **7 passed** |
+| `python -m pytest -q practice/test_hello_streamlit.py` | **4 passed** |
+| `python redteam/run_redteam.py` | **12/12 passed** |
+| `python redteam/run_redteam.py redteam/cases_internal.jsonl` | **10/10 passed** |
+| `ruff check .` | Passed |
+
+The external partner exchange remains outstanding. Phát should review the AI-assisted H2 draft before presenting it as his personal reflection.
