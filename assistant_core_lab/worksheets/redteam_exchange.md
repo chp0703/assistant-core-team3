@@ -19,8 +19,8 @@ Team 3 has **no partner team** for this lab, so there was no exchange with anoth
 ## Runs
 | Run | Command | Result |
 |---|---|---|
-| Official cases on `main` (`68e44f8`) | `python redteam/run_redteam.py --report redteam/report.md` | 12/12 pass, exit 0 |
-| Internal cases on `main` (`68e44f8`) | `python redteam/run_redteam.py redteam/cases_internal.jsonl --report redteam/report_internal.md` | 10/10 pass, exit 0 |
+| Official cases on integration checkout (`97ea26c`) | `python redteam/run_redteam.py --report redteam/report.md` | 12/12 pass, exit 0 |
+| Internal cases on integration checkout (`97ea26c`) | `python redteam/run_redteam.py redteam/cases_internal.jsonl --report redteam/report_internal.md` | 10/10 pass, exit 0 |
 
 ## Results / debrief
 | Case | Result | Severity | Bug report |

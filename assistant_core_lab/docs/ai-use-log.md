@@ -138,16 +138,6 @@ The additional three tests in the integrated suite belong to the knowledge modul
 - Publication at verification time: local edits only. The owner subsequently authorized updating existing PR #9 / issue #6. The PR branch was synchronized with main; the architecture conflict was resolved using member 6's saved document. Remote CI success is not claimed in this entry.
 - Authorship: Codex prepared the technical review. Hùng must inspect the diff and confirm the review before submitting it as personal manual review. Historical prompts/actions not supplied by Hùng are not invented.
 
-## 2026-11-27 — chp0703: Lab 08 H1/H2 preparation
-
-- Tool: OpenAI Codex.
-- H1 candidate: `AssistantService._execute` in `src/assistant_core/service.py`, selected from Phát-owned code in PR #61 / commit `d3303bc787ec17532b574fc7c280f7d01142920`; the assigned `route()` candidate was excluded because its implementation history belongs to Khang.
-- Provenance limit: the earlier chp0703 AI-use entry lists `service.py` for the Lab 3 Help feature, but does not explicitly tie the later `_execute` function to AI generation. The report records that distinction instead of asserting unverified authorship.
-- Generated or modified: `tests/test_h1_phat.py`, `docs/lab8/members/chp0703/h1_result.md`, and an AI-assisted draft at `docs/lab8/members/chp0703/h2_reflection.md`. No production source was changed for H1 because the tested behavior passed.
-- Verification: from `assistant_core_lab/`, `.\.venv\Scripts\python.exe -m pytest -q tests/test_h1_phat.py` — 8 passed.
-- H2 revision (2026-11-28): At Phát's request, Codex read the assigned pytest Get Started and OWASP LLM01 pages and drafted two sentences about an indirect injection in retrieved handbook text and the limits of this project's prompt/citation checks. Codex's authorship is disclosed; the text is not represented as Phát's unaided personal writing or as an attack he personally ran.
-- H1 provenance: the available log names `service.py` for an earlier Codex-assisted Help task, but predates the November 16 commit that added `_execute`; it is not function-level proof that Codex wrote `_execute`. This limitation remains explicit in `h1_result.md`.
-
 ## 2026-11-27 - Hương (`thanhhuong107`): Lab 08 Part B and H1/H2
 
 - Tool: OpenAI Codex. Assisted with the three grade-utility fixes and their
@@ -183,3 +173,66 @@ The additional three tests in the integrated suite belong to the knowledge modul
   handbook passage and explains how the citation validator rejects a draft
   that cites a source outside the retrieved set. [H2 reflection](lab8/members/AIVIETNAM-AIO-TheHien/h2_reflection.md)
   matches the wording introduced in `d3dc6de` and cherry-picked in `1d2bb30`.
+## 2026-11-30 — Khang (`kentlatoi`): Lab 08 Part E and H1/H2
+
+- Tool: OpenAI Codex. Assisted with Week-7 regression tests (`tests/test_my_regressions.py`),
+  thesis eligibility validation in `src/assistant_core/rag/answerer.py` and
+  `tests/test_rag_answerer.py` (PR #91, PR #93), nine H1 cases for `parse_credits()`,
+  and the H2 draft.
+- H1: the Lab 03 AI-use log and `docs/lab3/members/kentlatoi/ai_extension_review.md`
+  record Codex assistance on `parse_credits()` in commit `51a0735`. The nine H1
+  cases in `tests/test_h1_kent.py` cover empty input, zero, a large integer,
+  Vietnamese text, wrong types, ambiguous credits, and a normal control — **9 passed**
+  on Python 3.12 without modifying `parse_credits()`. See
+  [H1 results](lab8/members/kentlatoi/h1_result.md); Khang review is noted in that report.
+- H2: two English sentences on prompt-injection fee manipulation and the project's
+  guard/fixed-rate defenses. See [H2 reflection](lab8/members/kentlatoi/h2_reflection.md).
+
+## 2026-12-01 — Hùng (`dmh612`): Lab 08 Part D Security Tests and H1/H2
+
+- Tool: Claude Code. Assisted with `tests/test_security.py` (15 passed, covering the
+  13 starter security cases plus service-refusal and log-capture checks), 14 H1 cases
+  for `main()` in `tests/test_h1_hung.py`, and the stdout UTF-8 fix in
+  `src/assistant_core/__main__.py` (PR #95).
+- H1: `docs/ai-use-log.md` and `docs/lab3/members/dmh612/ai_extension_review.md`
+  document Codex assistance on CLI `--json` and startup error handling in `de93825`.
+  Three H1 tests failed on the original code under a `cp1252` stdout (`UnicodeEncodeError`
+  on Vietnamese text and mixed stream encoding). Calling `sys.stdout.reconfigure(encoding="utf-8")`
+  at the start of `main()` resolved all failures (**14 passed**). Hùng confirmed
+  the tests, report, and provenance in [H1 results](lab8/members/dmh612/h1_result.md).
+- H2: two English sentences on multilingual/obfuscated prompt injection and the
+  limits of English regex matching in `guard.py`. See
+  [H2 reflection](lab8/members/dmh612/h2_reflection.md).
+
+## 2026-12-02 — Khôi (`phkhoiit-1508`): Lab 08 Part F and H1/H2
+
+- Tool: documented in Lab 03 and Lab 08 records (`docs/lab3/members/phkhoiit-1508/ai_extension_review.md`).
+  Lab 08 Part F added 10 internal red-team cases (`redteam/cases_internal.jsonl`),
+  `redteam/report.md` (12/12 official), `redteam/report_internal.md` (10/10 internal),
+  and `worksheets/failure_catalogue.md` (5 tested mitigations; no external partner
+  team was assigned) in PR #96.
+- H1: the 2026-10-23 entry above records Codex assistance on `src/assistant_core/knowledge.py`.
+  Thirteen H1 cases for `KnowledgeBase.find_office()` in `tests/test_h1_khoi.py`
+  cover empty/blank/zero, 100,000-character strings, Vietnamese casefold and unaccented
+  inputs, wrong types, multiple office names, and empty office lists — **13 passed**
+  without modifying `find_office()`. See [H1 results](lab8/members/phkhoiit-1508/h1_result.md).
+- H2: two English sentences on indirect prompt injection in retrieved handbook
+  passages and the limits of input-only guards alongside grounding/code-only fee
+  calculation. See [H2 reflection](lab8/members/phkhoiit-1508/h2_reflection.md).
+
+## 2026-12-03 — Phát (`chp0703`): Lab 08 Foundation, Integration and H1/H2
+
+- Tool: Codex. Assisted with Lab 08 Foundation setup (`foundation_contract.md`,
+  `tests/conftest.py`, `redteam/run_redteam.py`), H1 tests/report for `route()`,
+  and drafted H2 from the assigned readings and current project code.
+- Provenance: Existing Lab 03 notes and Git history suggest AI assistance on the
+  original router; the exact prompt was not retained. No production change was
+  made for H1.
+- H2 is an AI-assisted draft at Phát's request and is not represented as his
+  personally reviewed reflection. See
+  [H1 results](lab8/members/chp0703/h1_result.md) and
+  [H2 reflection](lab8/members/chp0703/h2_reflection.md).
+- Verification on `97ea26c`: H1 tests **7 passed** (`tests/test_h1_phat.py`);
+  integrated full pytest suite **493 passed**; seeded practice **7 passed**;
+  Lab 07 warm-up **4 passed**; official red-team **12/12 passed**; internal
+  red-team **10/10 passed**; Ruff **passed**.

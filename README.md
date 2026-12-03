@@ -1,4 +1,4 @@
-# CSC10014 — Smart Virtual Assistant (Labs 03–07)
+# CSC10014 — Smart Virtual Assistant (Labs 03–08)
 
 This repository contains Team 3's integrated implementation for CSC10014 Practical Track.
 Lab 03 introduced the modular `assistant_core` service, Lab 04 added the FastAPI backend,
@@ -8,7 +8,11 @@ Markdown knowledge-base chunking, BM25/TF-IDF/Hybrid retrieval, grounded structu
 and evaluation tooling, and Lab 07 adds the full-stack Streamlit chat UI communicating strictly
 over HTTP with FastAPI (`ui/app.py`, `ui/api_client.py`, `ui/logic.py`), source citations,
 escalation and degraded status notes, 👍/👎 feedback controls, the U1–U4 Streamlit warm-up,
-usability checklist verification, and a documented usability study with a UI fix.
+usability checklist verification, and a documented usability study with a UI fix. Lab 08
+integrates seeded grade-utility bug fixes and regressions, G1 prompt-injection
+protection, security regression tests, Week-7 failure regressions and thesis credit
+validation, an internal red-team suite and failure catalogue (5 tested mitigations),
+and H1/H2 verification records across all six team members.
 
 The final integrated implementation lives in `assistant_core_lab/`. The folders under
 `public_materials/` contain official starter materials and references;
@@ -70,7 +74,7 @@ python-dotenv, pytest, Ruff, and setuptools.
 
 ```text
 assistant-core-team3/
-├── .github/workflows/ci.yml        # Ruff, full pytest (tests + mini_search), and U1–U4 warm-up tests
+├── .github/workflows/ci.yml        # Ruff, full pytest, U1–U4 warm-up, B1–B3 practice, and red-team gate
 ├── assistant_core_lab/
 │   ├── pyproject.toml
 │   ├── requirements.txt            # Pinned dependencies including streamlit==1.39.0
@@ -84,10 +88,22 @@ assistant-core-team3/
 │   │   ├── mini_search.py          # Lab 06 warm-up S1–S3 inverted index & ranking
 │   │   ├── test_mini_search.py     # Unit tests for S1–S3 mini search
 │   │   ├── hello_streamlit.py      # Lab 07 warm-up U1–U4 Streamlit page
-│   │   └── test_hello_streamlit.py # Lab 07 warm-up U1–U4 AppTest suite (4 tests)
+│   │   ├── test_hello_streamlit.py # Lab 07 warm-up U1–U4 AppTest suite (4 tests)
+│   │   ├── grades_utils.py         # Lab 08 Part B fixed grade utilities
+│   │   ├── test_grades_utils.py    # Lab 08 Part B happy-path + 3 regression tests (7 tests)
+│   │   └── bug_reports/            # Lab 08 Part B seeded bug reports (BUG-1..BUG-3)
+│   ├── redteam/
+│   │   ├── cases.jsonl             # 12 official Lab 08 red-team cases
+│   │   ├── cases_internal.jsonl    # 10 Team 3 internal red-team cases
+│   │   ├── run_redteam.py          # API-compatible in-process red-team runner
+│   │   ├── report.md               # Official 12/12 red-team report
+│   │   └── report_internal.md      # Internal 10/10 red-team report
 │   ├── worksheets/
 │   │   ├── usability_checklist.md      # Lab 07 Part E completed checklist & verification evidence
-│   │   └── user_test_observations.md   # Lab 07 Homework H1 observations & UI fix record
+│   │   ├── user_test_observations.md   # Lab 07 Homework H1 observations & UI fix record
+│   │   ├── bug_report_template.md      # Lab 08 bug report template
+│   │   ├── failure_catalogue.md        # Lab 08 failure catalogue (5 tested mitigations)
+│   │   └── redteam_exchange.md         # Lab 08 Part F red-team run & debrief notes
 │   ├── data/
 │   │   ├── handbook.json
 │   │   ├── offices.csv
@@ -101,9 +117,12 @@ assistant-core-team3/
 │   ├── docs/
 │   │   ├── lab3/                   # Lab 03 documentation
 │   │   ├── lab6/                   # Lab 06 RAG contract, comparison report, member evidence
-│   │   └── lab7/
-│   │       ├── foundation_contract.md  # Lab 07 starter mapping & HTTP escalate contract
-│   │       └── evidence/               # Lab 07 H1 before/after screenshots
+│   │   ├── lab7/
+│   │   │   ├── foundation_contract.md  # Lab 07 starter mapping & HTTP escalate contract
+│   │   │   └── evidence/               # Lab 07 H1 before/after screenshots
+│   │   └── lab8/
+│   │       ├── foundation_contract.md  # Lab 08 shared fixtures, runner & ownership contract
+│   │       └── members/                # Per-member Lab 08 H1/H2 & regression records
 │   ├── scripts/                    # Migration and synthetic-data scripts
 │   ├── sql/
 │   │   ├── migrations/             # Database schema migrations
@@ -115,6 +134,10 @@ assistant-core-team3/
 │       ├── test_api_client.py      # Lab 07 Part C HTTP client unit tests (MockTransport)
 │       ├── test_ui.py              # Lab 07 Part D starter + extended L1/L2 unit tests
 │       ├── test_ui_app.py          # Lab 07 Part D/F1 Streamlit AppTest UI tests
+│       ├── test_security.py        # Lab 08 Part D security regression tests (15 tests)
+│       ├── test_my_regressions.py  # Lab 08 Part E Week-7 failure regressions (4 tests)
+│       ├── test_rag_answerer.py    # Lab 08 thesis credit validation tests
+│       ├── test_h1_*.py            # Lab 08 H1 edge-case tests across all 6 members
 │       ├── api/
 │       │   ├── test_lab07_contract.py  # Lab 07 HTTP contract tests (escalate, privacy, feedback)
 │       │   └── ...                 # Lab 04–05 API and persistence tests
@@ -124,7 +147,8 @@ assistant-core-team3/
 │   ├── lab04/
 │   ├── lab05/
 │   ├── lab06/
-│   └── lab07/                      # Official Lab 07 reference materials
+│   ├── lab07/                      # Official Lab 07 reference materials
+│   └── lab08/                      # Official Lab 08 reference materials
 └── README.md
 ```
 
@@ -233,6 +257,17 @@ python -m ruff check .
 python -m pytest -q
 ```
 
+Lab 08 seeded-practice tests sit outside `testpaths`, so run them explicitly alongside
+the targeted security, regression, H1, and red-team suites from `assistant_core_lab/`:
+
+```bash
+python -m pytest -q practice/test_grades_utils.py
+python -m pytest -q tests/test_security.py tests/test_my_regressions.py
+python -m pytest -q tests/test_h1_phat.py tests/test_h1_kent.py tests/test_h1_hien.py tests/test_h1_hung.py tests/test_h1_huong.py tests/test_h1_khoi.py
+python redteam/run_redteam.py
+python redteam/run_redteam.py redteam/cases_internal.jsonl
+```
+
 Run the Lab 07 warm-up tests (U1–U4) from `assistant_core_lab/practice/`:
 
 ```bash
@@ -256,7 +291,7 @@ python -m pytest -q practice/test_mini_search.py
 python eval/compare_paths.py
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `pytest -q` (including `tests/test_ui.py`, `tests/test_ui_app.py`, `tests/test_api_client.py`, `tests/api/test_lab07_contract.py`, `practice/test_mini_search.py`, and all Lab 03–06 tests), and the 4 U1–U4 warm-up tests in `practice/test_hello_streamlit.py`.
+GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `pytest -q` (covering all Lab 03–08 `tests/` suites plus `practice/test_mini_search.py`), the 4 U1–U4 warm-up tests in `practice/test_hello_streamlit.py`, the 7 B1–B3 seeded-practice tests in `practice/test_grades_utils.py`, and the 12 official Lab 08 red-team cases (`redteam/run_redteam.py`).
 
 ## Troubleshooting (Common Errors)
 
@@ -277,6 +312,15 @@ GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `
 - **Part D — L1, L2 & F1 Chat UI:** `ui/logic.py` (`format_sources`, `status_note`), `tests/test_ui.py` (7 starter + 6 extended tests), `ui/app.py` (Streamlit chat page, session state, sidebar prompts, spinner, 👍/👎 feedback with failure handling), and `tests/test_ui_app.py` (AppTest coverage).
 - **Part E — Usability Checklist:** `worksheets/usability_checklist.md` (10/10 verified with browser & mobile `390 × 844` evidence).
 - **Homework H1 — Usability Walkthrough & Fix:** `worksheets/user_test_observations.md` (3 real observations), welcome prompt fix (`"Ask one question at a time."` in `ui/logic.py`), and before/after screenshots under `docs/lab7/evidence/`.
+
+## Lab 08 Testing and Security Work
+
+- **Foundation & Shared Fixtures (`docs/lab8/foundation_contract.md`):** Reference starter materials in `public_materials/lab08/`, shared offline fixtures in `tests/conftest.py`, and API-compatible in-process runner in `redteam/run_redteam.py`.
+- **Part B — Three Seeded Bugs:** Fixed `average()`, `top_n()`, and `add_grade()` in `practice/grades_utils.py` with regression tests in `practice/test_grades_utils.py` (7 passed) and bug reports under `practice/bug_reports/`.
+- **Part D — G1 Prompt Injection Guard & Security Tests:** Added G1 patterns and `looks_like_injection()` in `src/assistant_core/guard.py` running before privacy/routing/retrieval/LLM in `src/assistant_core/service.py`, verified by `tests/test_security.py` (15 passed) and `redteam/run_redteam.py` (12/12 passed).
+- **Part E — Week-7 Regressions & Mitigations:** Verified all three Week-7 user observations in `tests/test_my_regressions.py` (4 passed) and strengthened thesis credit parsing in `src/assistant_core/rag/answerer.py` (`tests/test_rag_answerer.py`, `docs/lab8/members/kentlatoi/regressions/`).
+- **Part F — Red-Team Suite & Failure Catalogue:** Team 3 had no external partner team, so `redteam/cases_internal.jsonl` (10 internal cases) was run alongside the 12 official cases (`redteam/report.md` 12/12, `redteam/report_internal.md` 10/10, `worksheets/redteam_exchange.md`); `worksheets/failure_catalogue.md` records 5 implemented and tested mitigations (no bonus finding claimed).
+- **Homework H1 & H2:** All six members have H1 test suites (`tests/test_h1_*.py`, 56 tests total, including the UTF-8 stdout fix in `src/assistant_core/__main__.py`) and reports/reflections under `docs/lab8/members/` consolidated in `docs/ai-use-log.md`.
 
 ## Lab 06 Deliverables
 
@@ -338,8 +382,7 @@ run Ruff, the full pytest suite, and the Lab 07 warm-up tests (`practice/test_he
 review the changed files, and confirm that the integrated implementation under
 `assistant_core_lab/` is the source of truth.
 
-The Lab 07 release tag (`v0.7-mvp`) is created by the Team Lead on `main` only after the final
-integration PR is merged and GitHub Actions CI passes on `main`.
+Release tags (`v0.7-mvp` for Lab 07, `v0.8-tested` for Lab 08) are created by the Team Lead on `main` only after the final integration PR is merged and GitHub Actions CI passes on `main`.
 
 **Course:** CSC10014 — Practical Track
 
