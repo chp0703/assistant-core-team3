@@ -108,6 +108,6 @@ The local virtual environment uses system site packages. The `pip check` conflic
 
 ## Homework and handoff status
 
-Phát's Lab 09 H2 remains **PENDING personal reading and confirmation**. The H2 file is not created until Phát chooses a factor, connects it to a verified project detail and confirms the final two English sentences. The handbook allows this reflection to be completed during Final Integration; this contract does not claim that reading or personal reflection is already complete.
+Phát confirmed the assigned reading and approved the two-sentence reflection in `docs/lab9/members/chp0703/h2_reflection.md`. The reflection describes the local configuration and the planned Compose runtime override without claiming that the Lab 09 application container has already been run.
 
 Foundation is ready for review after the Issue/PR and final diff are linked. Hương may start G1 after the Foundation PR is merged to `main`. Khôi owns later deployment evidence, failed-release exercise and runbook completion. Phát's separate Final Integration phase remains out of scope here.

@@ -1,0 +1,1 @@
+Our project follows the Twelve-Factor Build, Release, Run principle by keeping runtime settings separate from application source. In Lab 09, `.env.example` retains the local SQLite URL and a placeholder `SESSION_SALT`, while the Foundation contract requires Compose to provide the container database URL and a private salt at runtime.
