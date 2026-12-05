@@ -76,7 +76,7 @@ check(
 )
 check(
     "no secret in the Dockerfile",
-    bool(df) and not re.search(r"(API_KEY|SECRET|PASSWORD)\s*=\s*\S+", df),
+    bool(df) and not re.search(r"(API_KEY|ADMIN_KEY|SECRET|SALT|PASSWORD)\s*=\s*\S+", df),
     "secrets go in .env, never in the image",
 )
 

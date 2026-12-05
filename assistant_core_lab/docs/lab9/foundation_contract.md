@@ -10,13 +10,11 @@
 - Reference materials: `public_materials/lab09/`; these files are not active implementations.
 - Foundation does not implement D1–D4, C1–C4, H1, staging, or Final Integration.
 
-The working tree contains the Foundation changes and has not been merged. The `.vscode/` directory present before work remains untouched and unstaged.
-
 ## Official material import
 
 `public_materials/lab09/` was imported from the official `CSC10014-at-fit-hcmus/public_materials` snapshot at commit `584e2d8bcbc882eaf462c623fdd31f356560af4d`. The import contains 74 files (114,651 bytes); all 74 Git blob hashes match the official tree, including dotfiles and the empty `starter/ui/__init__.py`. Reference files were not edited. The snapshot SHA is the source of truth for future comparisons; do not overwrite it with a newer snapshot without recording an approved source change.
 
-The team baseline is `main` commit `9a796234e7014dd9bafdb9eb84b0f10f12da587b`. The remote annotated tag `v0.8-tested` peels to the same commit. The repository has no Lab 09 Foundation branch, Issue, or PR on the remote at the time of this contract.
+The team baseline is `main` commit `9a796234e7014dd9bafdb9eb84b0f10f12da587b`. The remote annotated tag `v0.8-tested` peels to the same commit.
 
 ## Ownership and dependency gates
 
@@ -110,4 +108,4 @@ The local virtual environment uses system site packages. The `pip check` conflic
 
 Phát confirmed the assigned reading and approved the two-sentence reflection in `docs/lab9/members/chp0703/h2_reflection.md`. The reflection describes the local configuration and the planned Compose runtime override without claiming that the Lab 09 application container has already been run.
 
-Foundation is ready for review after the Issue/PR and final diff are linked. Hương may start G1 after the Foundation PR is merged to `main`. Khôi owns later deployment evidence, failed-release exercise and runbook completion. Phát's separate Final Integration phase remains out of scope here.
+Hương may start G1 after the Foundation PR is merged to `main`. Khôi owns later deployment evidence, failed-release exercise and runbook completion. Phát's separate Final Integration phase remains out of scope here.
