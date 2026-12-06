@@ -1,0 +1,21 @@
+Two live v1.0 containers, before changing the exercise copy.
+
+$ docker ps --filter name=lab09-hello --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}'
+NAMES                IMAGE           PORTS                      STATUS
+lab09-hello-second   hello-api:1.0   127.0.0.1:8002->8000/tcp   Up Less than a second
+lab09-hello-v10      hello-api:1.0   127.0.0.1:8001->8000/tcp   Up Less than a second
+
+$ docker inspect --format '{{.Name}} {{.Image}}' lab09-hello-v10 lab09-hello-second
+/lab09-hello-v10 sha256:b3ebcf2ac6edaf56ec12801366d6f46dad91ecdef8073385f9c399403f2f832f
+/lab09-hello-second sha256:b3ebcf2ac6edaf56ec12801366d6f46dad91ecdef8073385f9c399403f2f832f
+
+HTTP checks on localhost (curl output, with path and status labels).
+{"message":"Hello, Lan!"}
+GET /hello/Lan port 8001: HTTP 200
+{"message":"Hello, Lan!"}
+GET /hello/Lan port 8002: HTTP 200
+{"n":7,"square":49}
+GET /square port 8001: HTTP 200
+{"sum":5.0}
+POST /add port 8001: HTTP 200
+GET /docs port 8001: HTTP 200

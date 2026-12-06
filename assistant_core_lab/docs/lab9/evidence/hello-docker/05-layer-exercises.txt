@@ -1,0 +1,73 @@
+Selected BuildKit output and HTTP checks. The v1.1 greeting edit and the requirements comment were applied only to an exercise copy.
+
+Exercise 2: changed hello_api.py, then built and ran v1.1 on host port 8003.
+$ docker build --progress=plain -t hello-api:1.1 .
+#5 DONE 0.0s
+#6 [3/5] COPY requirements.txt .
+#6 CACHED
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+#10 exporting config sha256:ff6b57a7e9a02d1b099076fc3473c6d1624d5ab881af5a7be36b2e9e37670932 done
+#10 naming to docker.io/library/hello-api:1.1 done
+#10 DONE 0.1s
+
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"message":"Hello from Docker v1.1, Lan!"}
+GET /hello/Lan port 8003: HTTP 200
+{"message":"Hello, Lan!"}
+GET /hello/Lan port 8001: HTTP 200
+
+Exercise 3: rebuilt v1.1 without changing the inputs.
+$ docker build --progress=plain -t hello-api:1.1 .
+#5 DONE 0.0s
+#6 [3/5] COPY requirements.txt .
+#6 CACHED
+#7 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+#8 [2/5] WORKDIR /app
+#8 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 CACHED
+#10 exporting config sha256:ff6b57a7e9a02d1b099076fc3473c6d1624d5ab881af5a7be36b2e9e37670932 done
+#10 naming to docker.io/library/hello-api:1.1 done
+#10 DONE 0.0s
+
+Exercise 4: added one comment to requirements.txt and left dependency versions unchanged.
+$ docker build --progress=plain -t hello-api:1.1-deps-exercise .
+#5 DONE 0.0s
+#6 [2/5] WORKDIR /app
+#6 CACHED
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 4.8s
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+#10 exporting config sha256:b0981efdacffa016152039752a809b7e0cc6895d47701555ec6bf1da8044c80b done
+#10 naming to docker.io/library/hello-api:1.1-deps-exercise done
+#10 DONE 0.6s
+
+Final verification: rebuilt v1.0 from the committed practice source and started a new container.
+$ docker build --progress=plain -t hello-api:1.0 .
+#5 DONE 0.0s
+#6 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 CACHED
+#10 exporting config sha256:71dd098b74e76005f3bd1811a21749016a9339843b883d21a382a60d2ca108ba done
+#10 naming to docker.io/library/hello-api:1.0 done
+#10 DONE 0.0s
+
+{"message":"Hello, Lan!"}
+GET /hello/Lan final rebuild: HTTP 200

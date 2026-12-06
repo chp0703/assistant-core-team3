@@ -1,0 +1,14 @@
+Selected BuildKit output from the original practice source at f09d9c4.
+
+$ docker build --progress=plain -t hello-api:1.0 .
+#6 [2/5] WORKDIR /app
+#6 DONE 0.2s
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 5.2s
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.1s
+#10 exporting config sha256:71dd098b74e76005f3bd1811a21749016a9339843b883d21a382a60d2ca108ba done
+#10 naming to docker.io/library/hello-api:1.0 done
+#10 DONE 1.0s
