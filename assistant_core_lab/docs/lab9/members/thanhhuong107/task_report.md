@@ -57,5 +57,10 @@ and new container returned `Hello, Lan!` with HTTP 200. All lab containers were 
 - Ruff passed and `pip check` reported no broken requirements in the local dependency set.
 - `python scripts/check_lab9.py` reported 3 OK and 16 to fix. This matches Foundation;
   the remaining criteria are for the production Dockerfile, Compose and Docker CI.
-- Codex assisted with the warm-up, evidence collection and report. The H2 file
-  is pending the member's personal reading, wording and confirmation.
+- Codex assisted with the warm-up, evidence collection and report.
+
+## H2
+
+Hương confirmed that she personally completed the assigned reading and approved
+the two English sentences in the [Factor V reflection](h2_reflection.md).
+Codex helped phrase the reflection using the verified two-container exercise.
