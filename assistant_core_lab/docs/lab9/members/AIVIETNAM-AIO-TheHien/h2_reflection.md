@@ -1,0 +1,1 @@
+Our project follows the build, release, and run principle by bundling the Assistant API and its dependencies into a Docker image at build time. At runtime, we pass `DATABASE_URL` as an environment variable so the API stores its SQLite database in `/data`.
