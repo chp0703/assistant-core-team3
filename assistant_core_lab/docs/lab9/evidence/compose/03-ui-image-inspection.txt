@@ -1,0 +1,35 @@
+K3 UI image inspection evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+
+Image:
+  Tag: study-assistant-ui:0.9
+  Final ID: sha256:83f31aae1f5068be285d477571e8e16ed67795b1a08b1782cfe8c9dbda9cf830
+  OS/architecture: linux/arm64
+  Docker inspect size: 178357616 bytes
+  docker image ls displayed size: 806 MB
+  Configured user: appuser
+  Exposed port: 8501/tcp
+  Command: streamlit run ui/app.py --server.address=0.0.0.0 \
+    --server.port=8501 --server.headless=true
+
+Runtime dependency verification:
+  streamlit==1.39.0
+  httpx==0.27.2
+
+Security and contents:
+  Runtime UID was 1000, not root.
+  /app/.env was absent.
+  No SQLite database file was found under /app.
+  /app/src was absent.
+  /app/data was absent.
+  Container mount count was zero.
+  No API_KEY, SESSION_SALT, PASSWORD, or SECRET pattern was found in image config.
+  No such secret pattern was found in image history.
+  Existing .dockerignore excluded local .env files, virtual environments, database
+  files, tests, and evidence; the initial build context was only 8.97 kB.
+
+Observation:
+  Docker Desktop's image-list storage display (806 MB) differs from the OCI image
+  metadata size (178357616 bytes). Both actual values are recorded without treating
+  them as equivalent measurements.
+

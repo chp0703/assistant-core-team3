@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    image: study-assistant-api:0.9
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/assistant.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - assistant-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    image: study-assistant-ui:0.9
+    environment:
+      ASSISTANT_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  assistant-data:

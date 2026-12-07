@@ -1,0 +1,31 @@
+K6 Docker image configuration and content audit
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+API image:
+  Tag: study-assistant-api:0.9
+  ID: sha256:3fd2df52c3bdaaf381ea66871862c8979a7ac0c0bdf50f652d0fa06764e65f0f
+  Architecture: arm64
+  User: appuser
+  Exposed port: 8000/tcp
+  Command: uvicorn assistant_api.main:create_app --factory --host 0.0.0.0 --port 8000
+  /app/.env absent; /app/.venv absent; private SQLite files absent.
+  API source, knowledge base, source prompt, and installed prompt resource present.
+
+UI image:
+  Tag: study-assistant-ui:0.9
+  ID: sha256:f32344433bcfcc741d086da1c753123da5650bb8f58b859bbb26c4d5b81e8554
+  Architecture: arm64
+  User: appuser
+  Exposed port: 8501/tcp
+  Command: streamlit run ui/app.py --server.address=0.0.0.0 \
+    --server.port=8501 --server.headless=true
+  /app/.env absent; /app/.venv absent; private SQLite files absent.
+  UI source present; backend source tree and knowledge data absent.
+
+Known private SESSION_SALT, API_ADMIN_KEY, and non-empty LLM_API_KEY values were
+compared against each image's configuration and history in process memory.
+Matches: zero. Values were not printed.
+
+This is a configuration/content audit, not a vulnerability scan. No external
+scanner was installed or used.
+

@@ -1,0 +1,20 @@
+K4 Compose database-volume evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+Project: lab09-kent
+
+Volume:
+  Docker name: lab09-kent_assistant-data
+  Compose project label: lab09-kent
+  API mount: volume:lab09-kent_assistant-data:/data
+  Read-write mount: true
+
+API-container verification:
+  /data/assistant.db exists: true
+  /data is writable by the runtime user: true
+  Runtime database URL: sqlite:////data/assistant.db
+  Local untracked .env database convention remains sqlite:///assistant.db.
+  Therefore the Compose environment override took precedence at runtime.
+
+No persistence-recreation or feedback test was performed; those remain for K5.
+The volume was not removed, and docker compose down -v was not run.
+

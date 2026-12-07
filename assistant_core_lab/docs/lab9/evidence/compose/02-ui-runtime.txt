@@ -1,0 +1,29 @@
+K3 isolated UI runtime evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+
+Command executed:
+  docker run -d --rm --name lab09-kent-ui-k3 \
+    -p 127.0.0.1:8501:8501 study-assistant-ui:0.9
+
+Actual observations:
+  Container started successfully with no env file and no mounts.
+  Published port: 127.0.0.1:8501 -> 8501/tcp.
+  GET /_stcore/health: HTTP 200, body "ok" on readiness attempt 1.
+  GET /: HTTP 200, response body size 891 bytes.
+  Runtime UID: 1000.
+  Runtime user: appuser.
+  Streamlit log reported URL http://0.0.0.0:8501.
+  ui.api_client and ui.logic imported successfully.
+  ui/app.py, ui/api_client.py, and ui/logic.py were present.
+  ASSISTANT_API_URL was http://api:8000.
+
+Expected but not verified at K3:
+  Backend connectivity, chatbot answers, citations, feedback, and database persistence
+  require the API service and Compose network and remain pending for K4.
+  No browser screenshot was stored; manual visual screenshot evidence remains pending.
+
+Cleanup:
+  docker stop lab09-kent-ui-k3 completed.
+  The --rm container was removed automatically.
+  Host port 8501 was free after cleanup.
+

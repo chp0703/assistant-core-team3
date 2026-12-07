@@ -1,0 +1,27 @@
+K6 Compose configuration security audit
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Commands:
+  docker compose -p lab09-kent config --quiet
+  docker compose -p lab09-kent config --services
+  docker compose -p lab09-kent config --volumes
+
+Actual results:
+  Configuration validation exit: 0
+  Services: api, ui (exactly two)
+  Volume: assistant-data
+
+Verified source assertions:
+  API build context is current application directory and uses existing Dockerfile.
+  UI build context is current application directory and uses Dockerfile.ui.
+  Images are study-assistant-api:0.9 and study-assistant-ui:0.9.
+  Ports are bound to 127.0.0.1:8000 and 127.0.0.1:8501.
+  API receives .env at runtime; UI has no env_file.
+  UI uses http://api:8000 and depends on API service_healthy.
+  API mounts assistant-data at /data.
+  DATABASE_URL is explicitly sqlite:////data/assistant.db.
+  No privileged mode, host networking, Docker socket, or source bind mount exists.
+  No real credential is hardcoded in compose.yaml.
+
+The full resolved configuration was not printed.
+

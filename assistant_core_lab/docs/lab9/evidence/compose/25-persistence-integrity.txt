@@ -1,0 +1,20 @@
+K6 persistence integrity confirmation
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Method:
+  GET /v1/feedback with X-API-Key read programmatically from the private ignored
+  .env. The credential value was not printed or placed in command arguments.
+
+Actual result:
+  HTTP 200; exact-field comparison passed.
+  Feedback POST repeated: false.
+
+Verified targeted record:
+  id=1
+  request_id=abeeb0cb9972
+  rating=1
+  comment=lab09-kent-persistence-0a7a535df4
+  created_at=2026-12-07T16:57:47.616169
+
+No unrelated feedback record was printed.
+

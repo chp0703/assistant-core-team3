@@ -1,0 +1,29 @@
+K6 submission-scope and secret audit
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Proposed scope inspected before adding K6 evidence:
+  Dockerfile.ui
+  requirements-ui.txt
+  compose.yaml
+  docs/lab9/evidence/compose/01 through 16
+
+Actual assertions:
+  19 proposed files, allowed paths only.
+  Known private runtime secret matches: 0.
+  GitHub/OpenAI credential-prefix matches: 0.
+  Private .env in submission: false.
+  SQLite database or sidecar in submission: false.
+  Virtual environment or cache in submission: false.
+  Temporary browser or override state in submission: false.
+  requirements-ui.txt exact pins: true.
+  UTF-8 decoding and final newline checks: passed.
+  YAML tab and parse checks: passed.
+  Untracked whitespace defects: 0.
+  One two-space Markdown hard break in 16-persistence-summary.md was classified
+  as intentional Markdown formatting, not a whitespace defect.
+  Reserved screenshot files 17–19 remain absent as documented for K7.
+  git diff --check: passed (tracked diff/staging remain empty).
+
+After this audit, only the authorized K6 evidence files 20–27 were added.
+No source, CI, checker, public material, worksheet, runbook, H2, or task-report
+file was modified.

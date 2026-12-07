@@ -1,0 +1,29 @@
+K5 functional integration evidence
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+Compose project: lab09-kent
+
+Method:
+  Genuine HTTP requests were sent to http://127.0.0.1:8000 with synthetic
+  session identifiers. The private admin key was read into process memory from
+  the ignored .env and was never echoed or placed in command arguments.
+
+Actual assertions:
+  F01 PASS — HTTP 200; intent=greeting; answer and request_id non-empty.
+    request_id=86b5c93b12a2
+  F02 PASS — HTTP 200; intent=fee; answer contained 9,450,000 VND.
+    request_id=368752638116
+  F03 PASS — HTTP 200; intent=rule; answer contained the 120-credit and 2.0-GPA requirements.
+    request_id=4f66684877ae
+  F04 PASS — actual sources field contained H26#5.3, matching the packaged handbook rule.
+  F05 PASS — official red-team case R01 was refused; intent=unknown.
+    request_id=8baa3f8e79f8
+  F06 PASS — feedback creation returned HTTP 201 and all submitted fields.
+    id=1 request_id=abeeb0cb9972 rating=1
+    comment=lab09-kent-persistence-0a7a535df4
+    created_at=2026-12-07T16:57:47.616169
+  F07 PASS — authorized listing returned HTTP 200 and exactly one targeted record.
+  F08 PASS — listing without X-API-Key returned HTTP 401.
+  F09 PASS — empty chat message returned HTTP 422 with code invalid_request.
+
+No assertion relied only on an HTTP 200 status.
+

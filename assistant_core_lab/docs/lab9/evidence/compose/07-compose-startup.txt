@@ -1,0 +1,28 @@
+K4 Compose startup and endpoint evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+Project: lab09-kent
+
+Command executed:
+  docker compose -p lab09-kent up -d
+
+Actual Compose startup sequence:
+  Network lab09-kent_default created.
+  Volume lab09-kent_assistant-data created.
+  API container started.
+  Compose reported the API as Waiting, then Healthy.
+  UI container started only after the API was healthy.
+
+Runtime state:
+  lab09-kent-api-1: running and healthy, 127.0.0.1:8000->8000/tcp
+  lab09-kent-ui-1: running, 127.0.0.1:8501->8501/tcp
+  API started: 2026-12-07T16:50:50.563783386Z
+  UI started: 2026-12-07T16:50:56.295864583Z
+
+Endpoint verification:
+  GET http://127.0.0.1:8000/health: HTTP 200, status ok, version 1.0.0
+  GET http://127.0.0.1:8000/docs: HTTP 200, 943-byte response
+  GET http://127.0.0.1:8501/_stcore/health: HTTP 200, body ok
+  GET http://127.0.0.1:8501/: HTTP 200, 891-byte response
+
+The stack was intentionally left running for K5.
+

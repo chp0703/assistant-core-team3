@@ -1,0 +1,41 @@
+K5 container removal and recreation evidence
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+Compose project: lab09-kent
+
+RAG demo configuration:
+  Temporary file: /tmp/lab09-kent-rag.override.yaml
+  Override: services.api.environment.RAG_ENABLED="true"
+  Original compose.yaml and .env were unchanged.
+  LLM_PROVIDER remained stub; existing private credentials were reused.
+
+Removal command:
+  docker compose -p lab09-kent -f compose.yaml \
+    -f /tmp/lab09-kent-rag.override.yaml down
+
+Actual removal result:
+  UI container stopped and removed.
+  API container stopped and removed.
+  lab09-kent_default network removed.
+  No -v option was used.
+  Ports 8000 and 8501 were free.
+  lab09-kent_assistant-data remained present with creation time
+  2026-12-07T16:50:50Z.
+
+Recreation command:
+  docker compose -p lab09-kent -f compose.yaml \
+    -f /tmp/lab09-kent-rag.override.yaml up -d
+
+Actual recreation result:
+  New network and containers created.
+  API became healthy before UI startup.
+  API and Streamlit health returned HTTP 200 on bounded attempt 2.
+  New API ID: 488711f35cb0a52f8cae656f425c161d296d511915a8652bc7bc2676c76aa234
+  New UI ID: 08bd60a3b024ce2f5ef5b9e83d47eee9054b0127654a707ad3ed1018bf94af31
+  Reused volume: lab09-kent_assistant-data, original creation time unchanged.
+  Mount: lab09-kent_assistant-data:/data, read-write=true.
+  Effective database URL: sqlite:////data/assistant.db.
+  Effective RAG setting during test: true.
+  UI-to-API health through http://api:8000: HTTP 200.
+
+StudyFlow AI resources were inspected and remained unchanged.
+
