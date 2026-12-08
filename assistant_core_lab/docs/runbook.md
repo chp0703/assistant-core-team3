@@ -1,12 +1,20 @@
 # Runbook — Study Assistant
 
+All commands run in `assistant_core_lab/`.
+
 ## Start (local, with Docker)
 ```
-cp .env.example .env          # edit values; never commit .env
-docker compose up --build     # UI http://localhost:8501, API http://localhost:8000/docs
+cp .env.example .env          # only if .env does not exist; never commit it
+docker compose up --build -d  # UI http://localhost:8501, API http://localhost:8000/docs
 docker compose logs -f api    # follow API logs
-docker compose down           # stop (the database volume is kept)
+docker compose down           # stop; the database volume is kept
 ```
+Before starting, set in `.env`:
+
+- `SESSION_SALT` and `API_ADMIN_KEY`: your own random values (`python -c "import secrets; print(secrets.token_hex(16))"`).
+- `RAG_ENABLED=true` for handbook answers with sources. `LLM_PROVIDER=stub` needs no model key.
+
+`docker compose down -v` also deletes the volume, so all stored feedback is lost.
 
 ## Start (without Docker)
 ```
@@ -18,22 +26,53 @@ streamlit run ui/app.py                               # terminal 2
 ## Health
 | Check | Command | Healthy |
 |---|---|---|
-| API alive | `curl localhost:8000/health` | `{"status":"ok"}` |
-| Containers | `docker compose ps` | `api` is `healthy`, `ui` is `running` |
+| API alive | `curl http://localhost:8000/health` | `{"status":"ok",...}` |
+| UI alive | `curl http://localhost:8501/_stcore/health` | `ok` |
+| Containers | `docker compose ps` | `api` is `healthy`, `ui` is up |
+| Real answer | ask "Can I register my thesis with 118 credits?" in the UI | says 118 credits are not enough and shows a source |
+
+Feedback is listed with `GET /v1/feedback` and the header `X-API-Key: <API_ADMIN_KEY>`.
 
 ## Common problems
 | Symptom | Likely cause | Action |
 |---|---|---|
-| UI says backend not reachable | API container not healthy, or wrong `ASSISTANT_API_URL` | `docker compose ps`, `docker compose logs api` |
-| every answer "I don't know" | knowledge base not in the image | check `data/kb/` is copied (`COPY data/ data/`) |
-| 500 on `/v1/chat` | bad `.env` value | `docker compose logs api`; compare with `.env.example` |
+| `Cannot connect to the Docker daemon` | Docker Desktop is not running | start it and wait |
+| `port is already allocated` | something else uses 8000 or 8501 | `docker ps`, stop only your own process |
+| API exits at start | `SESSION_SALT` is empty | set it in `.env`, then `docker compose up -d` |
+| UI says backend not reachable | API not healthy, or wrong `ASSISTANT_API_URL` | `docker compose ps`, `docker compose logs api`; inside Compose the URL is `http://api:8000` |
+| Handbook answers have no section source such as `H26#5.3` | `RAG_ENABLED=false` | set `true`, then `docker compose up -d` |
+| `permission denied` on the database | `/data` is not owned by `appuser` | check the mount and the Dockerfile; do not run as root |
+| `test_cli_rule_displays_source` fails locally | a demo `.env` with `RAG_ENABLED=true` is in the folder | run the tests without that `.env` |
 
 ## Release and rollback
-1. Merge to `main` only when CI is green.
-2. Tag the release: `git tag -a v0.9 -m "Lab 9 release" && git push origin v0.9`.
-3. Build images with the tag: `docker build -t study-assistant-api:0.9 .`
-4. **Rollback:** run the previous image tag (`study-assistant-api:0.8`), or `git revert` the bad commit and let CI rebuild.
+Build, release and run are separate steps:
+
+- **Build:** CI builds both images from each commit, tagged with the commit SHA. CI does not push them to a registry, so build on the machine that runs the service.
+- **Release:** version `0.9` is the images plus that machine's `.env`. The Git tag is `v0.9-deploy`, created only after CI on `main` is green.
+- **Run:** `docker compose up -d` starts `study-assistant-api:0.9` and `study-assistant-ui:0.9`.
+
+After building a release, keep a second tag with its commit so it can be restored:
+```
+docker tag study-assistant-api:0.9 study-assistant-api:<commit>
+docker tag study-assistant-ui:0.9  study-assistant-ui:<commit>
+```
+
+**Rollback** when `/health` or the real answer check fails:
+```
+docker images "study-assistant-*"      # confirm the known-good tag exists
+docker tag study-assistant-api:<good> study-assistant-api:0.9
+docker tag study-assistant-ui:<good>  study-assistant-ui:0.9
+docker compose up -d --no-build --force-recreate
+```
+Then repeat the health checks. The database volume is not touched; check first that the old code can read it.
+
+If the image no longer exists, check out the last good commit in a clean clone and run `docker compose up --build -d`. Lab 08 had no container images, so there is no `0.8` image to return to.
+
+Fix the code afterwards with a revert or a new pull request; that is separate from restoring the running service.
 
 ## Secrets
-- `.env` on the machine that runs the service; GitHub **Actions secrets** for CI.
+- `.env` on the machine that runs the service; GitHub **Actions secrets** for CI if a real key is ever needed.
 - Never in the image, the repository, logs or screenshots.
+
+## Environments
+Only local development is deployed. There is no staging or production server, and the Compose ports are bound to `127.0.0.1`.
