@@ -4,7 +4,7 @@
 - Branch: `feat/lab09-ci-hung`, from `main` at `763d705` (after PR #106)
 - Workflow commit: `1b3d3c8`
 - Pull request: [#108](https://github.com/chp0703/assistant-core-team3/pull/108), closes #107
-- Status: **CI green at `a37f1d8`**; required checks still open
+- Status: **CI green at `3088979`**; `test` and `docker` are required on `main`
 
 ## Implementation
 
@@ -63,11 +63,17 @@ Both images are tagged with `github.sha`. In a `pull_request` run that is GitHub
 
 The run shows one warning: `actions/checkout@v4` and `actions/setup-python@v5` target Node.js 20 and are forced onto Node.js 24.
 
+A later [run 48082669669](https://github.com/chp0703/assistant-core-team3/actions/runs/48082669669) at `3088979`, which added documentation only, also passed `test` and `docker`.
+
+## Required checks on `main`
+
+The lead created the ruleset [`Protect main`](https://github.com/chp0703/assistant-core-team3/rules/29026091) (active, created 2026-12-08). It requires a pull request and the status checks `test` and `docker`, and blocks force pushes and deletion. It requires 0 approving reviews. The old check `Run pytest and Ruff` is not in the list. Evidence: [01-required-checks.txt](../../evidence/ci/01-required-checks.txt).
+
+Until this change is merged, `main` still has the old workflow, so a pull request without these two jobs cannot satisfy the ruleset.
+
 ## Not verified
 
 - No image was built and no container was run on this computer.
-- Required checks on `main`: not inspected. The old check name `Run pytest and Ruff` no longer exists after this change, so the lead needs to set `test` and `docker` as required.
-- Screenshot of the checks for the final head: not saved yet.
 - The UI image is only built, not started.
 
 ## H2
