@@ -1,0 +1,32 @@
+K6 official Lab 09 checker
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Command:
+  ./.venv/bin/python scripts/check_lab9.py
+
+Actual exit status: 1 (expected until C4)
+
+  [ OK ] Dockerfile exists
+  [ OK ] starts FROM a slim Python image
+  [ OK ] copies requirements.txt BEFORE the code (layer cache)
+  [ OK ] installs dependencies without cache
+  [ OK ] does not run as root
+  [ OK ] server listens on 0.0.0.0:8000
+  [ OK ] no secret in the Dockerfile
+  [ OK ] .dockerignore excludes .env
+  [ OK ] .dockerignore excludes .venv
+  [ OK ] .dockerignore excludes *.db
+  [ OK ] compose has an 'api' service
+  [ OK ] compose has a 'ui' service
+  [ OK ] ui talks to http://api:8000
+  [ OK ] api reads secrets from .env
+  [ OK ] database on a named volume
+  [ OK ] CI runs on pull requests
+  [ OK ] CI runs ruff
+  [ OK ] CI runs pytest
+  [FAIL] CI builds the Docker image
+
+  18 OK, 1 to fix
+
+The sole failure belongs to C4. Neither checker nor workflow was modified.
+

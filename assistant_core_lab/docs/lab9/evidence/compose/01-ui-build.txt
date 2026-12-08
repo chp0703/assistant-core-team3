@@ -1,0 +1,26 @@
+K3 UI image build evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+
+Command executed from assistant_core_lab/:
+  docker build --progress=plain -f Dockerfile.ui -t study-assistant-ui:0.9 .
+
+Actual result:
+  Exit status: 0
+  Builder: desktop-linux
+  Base: python:3.12-slim
+  Base digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+  Build context transferred: 8.97 kB
+  Direct requirements resolved: streamlit==1.39.0, httpx==0.27.2
+  Dependency installation completed successfully.
+  COPY ui/ ui/ completed successfully.
+  Non-root appuser creation completed successfully.
+  Initial tagged manifest-list ID: sha256:5980bf80d3a43afb96656143364462a2757913e8f82665a9e0054138536d67d4
+  Final tagged manifest-list ID after the unchanged cache rebuild:
+    sha256:83f31aae1f5068be285d477571e8e16ed67795b1a08b1782cfe8c9dbda9cf830
+  Image config digest remained sha256:e44b5b238bea08b8c7b4a1c342d94c6f5593a8632995204313c446a0867abd1a.
+
+Observation:
+  No build argument, environment file, API key, session salt, or other secret was supplied.
+  The manifest-list ID changed on the second export because BuildKit emitted a new
+  attestation manifest; the image config and cached application layers were unchanged.
+

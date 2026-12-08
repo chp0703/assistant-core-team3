@@ -1,0 +1,30 @@
+K6 regression verification
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Environment:
+  Python 3.12.13, ARM64
+  PyYAML 6.0.4
+  pytest 8.3.3
+  Ruff 0.6.9
+  uv pip check: all 60 installed packages compatible
+  assistant_api and assistant_core imports: PASS
+  requirements.txt and pyproject.toml hashes match origin/main
+
+Commands and actual results:
+  ./.venv/bin/python -m ruff check .
+    Exit 0 — All checks passed.
+
+  ./.venv/bin/python -m pytest -q
+    Exit 0 — 493 passed, 1 warning in 7.21s.
+    Warning: existing Starlette TestClient reference to the deprecated
+    anyio.abc.BlockingPortal alias; this matches the accepted baseline warning.
+    Failures: 0. Skips: 0.
+
+  ./.venv/bin/python -m pytest -q practice/test_grades_utils.py
+    Exit 0 — 7 passed in 0.01s. Failures: 0. Skips: 0.
+
+  From practice/: ../.venv/bin/python -m pytest -q test_hello_streamlit.py
+    Exit 0 — 4 passed in 0.21s. Failures: 0. Skips: 0.
+
+Combined non-overlapping baseline: 504 passed.
+

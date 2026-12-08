@@ -1,0 +1,23 @@
+K5 persistence record after container recreation
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Authorized protected-list retrieval after recreation:
+  id=1
+  request_id=abeeb0cb9972
+  rating=1
+  comment=lab09-kent-persistence-0a7a535df4
+  created_at=2026-12-07T16:57:47.616169
+
+Assertions:
+  HTTP 200: true
+  Exact record field match: true
+  Original feedback POST resent after restart: false
+
+Execution note:
+  The first host retrieval attempt was denied by the command sandbox's loopback
+  restriction. The identical read-only assertion was rerun with host access and
+  passed. This was an execution-environment issue, not an application failure.
+
+After restoring the original RAG-disabled Compose runtime, the same targeted
+record was retrieved again successfully from the unchanged named volume.
+

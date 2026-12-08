@@ -1,0 +1,27 @@
+K4 Compose configuration evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+Project: lab09-kent
+
+Commands executed from assistant_core_lab/:
+  docker compose -p lab09-kent config -q
+  docker compose -p lab09-kent config --services
+  docker compose -p lab09-kent config --volumes
+
+Actual results:
+  Configuration validation exit status: 0
+  Services: api, ui
+  Declared volume: assistant-data
+
+Source-configuration checks performed without printing resolved environment values:
+  api image study-assistant-api:0.9: true
+  ui image study-assistant-ui:0.9: true
+  API loopback binding 127.0.0.1:8000:8000: true
+  UI loopback binding 127.0.0.1:8501:8501: true
+  container database override sqlite:////data/assistant.db: true
+  named volume mount assistant-data:/data: true
+  UI API URL http://api:8000: true
+  UI depends on API service_healthy: true
+  API env_file is .env: true
+
+No secret-resolved Compose configuration was printed or stored.
+

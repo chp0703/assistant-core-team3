@@ -1,0 +1,17 @@
+K3 unchanged rebuild cache evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+
+Command executed without changing source or requirements:
+  docker build --progress=plain -f Dockerfile.ui -t study-assistant-ui:0.9 .
+
+Actual BuildKit output summary:
+  [2/6] WORKDIR /app                                      CACHED
+  [3/6] COPY requirements-ui.txt .                        CACHED
+  [4/6] RUN pip install --no-cache-dir -r requirements-ui.txt  CACHED
+  [5/6] COPY ui/ ui/                                      CACHED
+  [6/6] RUN useradd --create-home appuser                 CACHED
+  Export completed successfully; build exit status was 0.
+
+Observation:
+  The dependency layer and UI source layer were both reused. No source file was
+  modified to manufacture a cache result.

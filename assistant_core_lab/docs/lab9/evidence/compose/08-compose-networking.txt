@@ -1,0 +1,26 @@
+K4 Compose networking and security evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+Project: lab09-kent
+
+Actual results from the UI container:
+  Docker DNS resolved service name api to 172.20.0.2.
+  GET http://api:8000/health returned HTTP 200 with status ok.
+  UI UID: 1000.
+  UI user: appuser.
+  UI mount count: 0.
+  SESSION_SALT, API_ADMIN_KEY, LLM_API_KEY, and DATABASE_URL environment
+  variable names were absent from the UI container.
+
+Actual results from the API container:
+  API UID: 1000.
+  API user: appuser.
+  SESSION_SALT was present and non-empty; its value was not printed.
+  API_ADMIN_KEY was present and non-empty; its value was not printed.
+
+Network ownership:
+  Network: lab09-kent_default
+  Compose project label: lab09-kent
+  Attached containers: 2
+
+StudyFlow AI containers and port mappings were inspected and remained unchanged.
+

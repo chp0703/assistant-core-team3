@@ -1,0 +1,25 @@
+K5 persistence record before container recreation
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Targeted synthetic feedback:
+  id=1
+  request_id=abeeb0cb9972
+  rating=1
+  comment=lab09-kent-persistence-0a7a535df4
+  created_at=2026-12-07T16:57:47.616169
+
+Authorized listing before shutdown:
+  HTTP 200; exact targeted-record count=1; exact field comparison passed.
+
+Original containers for the persistence experiment:
+  API ID: 4ad519d148d487b18278f3a7968d3b835579dd47f36a6ec16a0221d02c2bf755
+  UI ID: d1f3d51ebd4e676985db218df3ca0a9bf6ffb94fde0035ace720eeb6041eae99
+
+Volume before shutdown:
+  name=lab09-kent_assistant-data
+  created=2026-12-07T16:50:50Z
+  mount=lab09-kent_assistant-data:/data
+  read-write=true
+
+The targeted persistence feedback POST was performed exactly once.
+

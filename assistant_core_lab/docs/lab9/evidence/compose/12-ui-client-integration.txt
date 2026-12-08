@@ -1,0 +1,31 @@
+K5 UI client and browser integration evidence
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+Compose project: lab09-kent
+
+Actual AssistantClient execution inside lab09-kent-ui-1:
+  healthy(): PASS
+  ask(): PASS, request_id=d0c0f3c4d33e, intent=rule
+  thesis rule: PASS, answer contained 120 and 2.0
+  citation: PASS, sources=['H26#5.3']
+  send_feedback(): PASS, rating=1, comment=lab09-kent-ui-client-k5
+
+Execution note:
+  The first docker exec invocation omitted -i, so the heredoc was not attached
+  and no test code executed. The corrected docker exec -i invocation produced
+  and verified every result above. The empty first invocation was not counted.
+
+Genuine browser verification at http://127.0.0.1:8501:
+  FIT Study Assistant rendered successfully.
+  No backend-unreachable warning appeared.
+  Chat input accepted questions.
+  Tuition response rendered as 9,450,000 VND.
+  Thesis response rendered the 120-credit and 2.0-GPA requirements.
+  Citation rendered as H26#5.3 — 5.3 Thesis registration.
+  Thumbs-up and thumbs-down controls were visible.
+  Clicking thumbs up displayed "Thanks for your feedback!".
+
+Three genuine browser screenshots were captured and displayed in the K5 tool
+session (tuition, citation, and feedback confirmation). The browser automation
+surface did not provide a repository file-delivery path, so no synthetic PNG
+or manually reconstructed image was added to the evidence directory.
+

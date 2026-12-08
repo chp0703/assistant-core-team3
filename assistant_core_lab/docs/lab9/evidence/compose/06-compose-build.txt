@@ -1,0 +1,26 @@
+K4 Compose build evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+Project: lab09-kent
+
+Command executed:
+  docker compose --progress plain -p lab09-kent build
+
+Actual result:
+  Exit status: 0
+  study-assistant-api:0.9: Built
+  study-assistant-ui:0.9: Built
+  Architecture: linux/arm64 for both images
+
+Final image metadata:
+  API ID: sha256:3fd2df52c3bdaaf381ea66871862c8979a7ac0c0bdf50f652d0fa06764e65f0f
+  API size: 203764439 bytes
+  API configured user: appuser
+  UI ID: sha256:f32344433bcfcc741d086da1c753123da5650bb8f58b859bbb26c4d5b81e8554
+  UI size: 178357741 bytes
+  UI configured user: appuser
+
+Build observations:
+  The UI requirements, pip-install, UI-copy, and user-creation layers were cached.
+  The API image built from the existing Dockerfile without modification.
+  No secret was passed as a build argument or copied into either image.
+

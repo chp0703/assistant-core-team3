@@ -1,0 +1,34 @@
+K4 regression and Lab 09 checker evidence
+Date: 2026-12-07 (Asia/Ho_Chi_Minh)
+
+Commands executed from assistant_core_lab/:
+  ./.venv/bin/python -m ruff check .
+  ./.venv/bin/python scripts/check_lab9.py
+
+Actual results:
+  Ruff: All checks passed.
+
+  [ OK ] Dockerfile exists
+  [ OK ] starts FROM a slim Python image
+  [ OK ] copies requirements.txt BEFORE the code (layer cache)
+  [ OK ] installs dependencies without cache
+  [ OK ] does not run as root
+  [ OK ] server listens on 0.0.0.0:8000
+  [ OK ] no secret in the Dockerfile
+  [ OK ] .dockerignore excludes .env
+  [ OK ] .dockerignore excludes .venv
+  [ OK ] .dockerignore excludes *.db
+  [ OK ] compose has an 'api' service
+  [ OK ] compose has a 'ui' service
+  [ OK ] ui talks to http://api:8000
+  [ OK ] api reads secrets from .env
+  [ OK ] database on a named volume
+  [ OK ] CI runs on pull requests
+  [ OK ] CI runs ruff
+  [ OK ] CI runs pytest
+  [FAIL] CI builds the Docker image
+
+  18 OK, 1 to fix
+
+The checker exit status was 1 because the remaining Docker CI criterion belongs
+to C4 and is outside Khang's assignment.

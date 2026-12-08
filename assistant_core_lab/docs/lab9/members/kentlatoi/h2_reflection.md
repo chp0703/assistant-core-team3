@@ -1,0 +1,1 @@
+Our Docker Compose setup follows Factor V by building the API and UI into separate images and supplying runtime configuration independently of the build process. We verified this separation by recreating both containers without rebuilding the images while preserving feedback data in a named volume.

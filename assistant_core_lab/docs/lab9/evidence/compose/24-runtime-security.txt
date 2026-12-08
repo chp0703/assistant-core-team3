@@ -1,0 +1,25 @@
+K6 runtime security audit
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+Compose project: lab09-kent
+
+API container:
+  UID 1000, user appuser, privileged=false.
+  Network: lab09-kent_default; host port 127.0.0.1:8000.
+  Mount: lab09-kent_assistant-data:/data, read-write=true.
+  /data writable and /data/assistant.db present.
+  Docker socket absent.
+  SESSION_SALT and API_ADMIN_KEY present and non-empty; values not printed.
+  LLM_PROVIDER=stub, RAG_ENABLED=false.
+  DATABASE_URL=sqlite:////data/assistant.db.
+
+UI container:
+  UID 1000, user appuser, privileged=false.
+  Network: lab09-kent_default; host port 127.0.0.1:8501.
+  Mount count: zero; Docker socket absent.
+  SESSION_SALT, API_ADMIN_KEY, LLM_API_KEY, and DATABASE_URL variable names absent.
+
+Connectivity:
+  API /health: HTTP 200, status ok, version 1.0.0.
+  Streamlit /_stcore/health: HTTP 200, body ok.
+  UI to http://api:8000/health: HTTP 200, status ok.
+

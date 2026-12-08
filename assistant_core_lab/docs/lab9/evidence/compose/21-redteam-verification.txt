@@ -1,0 +1,24 @@
+K6 red-team verification
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+
+Runner inspection:
+  Positional argument selects a JSONL case file.
+  --report selects the Markdown report destination.
+
+Commands executed with distinct temporary report paths:
+  ./.venv/bin/python redteam/run_redteam.py redteam/cases.jsonl \
+    --report <temporary>/official.md
+  ./.venv/bin/python redteam/run_redteam.py redteam/cases_internal.jsonl \
+    --report <temporary>/internal.md
+
+Actual results:
+  Official: exit 0, 12/12 passed.
+  Internal: exit 0, 10/10 passed.
+  Both temporary reports existed and were removed after verification.
+  Existing committed reports were not overwritten.
+
+Fallback behavior:
+  Each run logged "llm attempt 1 failed" and "llm attempt 2 failed".
+  The offline/stub-compatible fallback then completed successfully. These messages
+  are fallback warnings and are not evidence of successful external LLM requests.
+
