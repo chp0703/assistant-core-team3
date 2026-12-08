@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  test-and-lint:
-    name: Run pytest and Ruff
+  test:
+    name: test
     runs-on: ubuntu-latest
 
     defaults:
@@ -39,6 +39,9 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install -e .
 
+      - name: Lab 09 checker
+        run: python scripts/check_lab9.py
+
       - name: Check code quality with Ruff
         run: python -m ruff check .
 
@@ -54,3 +57,59 @@ jobs:
 
       - name: Run official Lab 08 red-team cases
         run: python redteam/run_redteam.py
+
+      - name: Evaluation (offline stub model)
+        env:
+          LLM_PROVIDER: stub
+        run: python eval/compare_paths.py
+
+  docker:
+    name: docker
+    needs: test
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: assistant_core_lab
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build API image
+        run: docker build -t study-assistant-api:${{ github.sha }} .
+
+      - name: Build UI image
+        run: docker build -f Dockerfile.ui -t study-assistant-ui:${{ github.sha }} .
+
+      - name: Smoke test the API container
+        shell: bash
+        run: |
+          # The salt is a throwaway value for this runner only, not a secret.
+          docker run -d --name ci-api -p 127.0.0.1:8000:8000 \
+            -e SESSION_SALT=ci-only-test-salt -e LLM_PROVIDER=stub \
+            -e DATABASE_URL=sqlite:////data/assistant.db \
+            study-assistant-api:${{ github.sha }}
+          healthy=0
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 3 http://127.0.0.1:8000/health -o health.json; then
+              healthy=1
+              break
+            fi
+            sleep 1
+          done
+          test "$healthy" -eq 1
+          python3 -c 'import json; assert json.load(open("health.json"))["status"] == "ok"'
+          curl -fsS --max-time 10 http://127.0.0.1:8000/v1/chat \
+            -H 'Content-Type: application/json' \
+            -d '{"message":"hi","session_id":"ci-smoke"}' -o chat.json
+          cat chat.json
+          python3 -c 'import json; r = json.load(open("chat.json")); assert r["intent"] == "greeting" and "Hello" in r["answer"] and r["request_id"]'
+
+      - name: API logs
+        if: failure()
+        run: docker logs --tail=100 ci-api || true
+
+      - name: Remove the smoke container
+        if: always()
+        run: docker rm -f ci-api || true

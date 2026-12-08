@@ -1,0 +1,1 @@
+Our project follows Factor V (Build, release, run) because the CI `docker` job first builds the API and UI images and tags them with the commit SHA. It then runs the API image with `SESSION_SALT` and `LLM_PROVIDER` passed through `-e`, so these run-time settings are added without rebuilding the image.
