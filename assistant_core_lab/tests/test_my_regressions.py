@@ -18,7 +18,7 @@ APP = str(Path(__file__).resolve().parents[1] / "ui" / "app.py")
 
 def test_example_greeting_still_works(service):
     """Example: a control case that must never break."""
-    assert "Goodbye" in service.handle(Message(text="hi")).answer
+    assert "Hello" in service.handle(Message(text="hi")).answer
 
 
 def test_welcome_guides_users_to_ask_one_question_at_a_time():
