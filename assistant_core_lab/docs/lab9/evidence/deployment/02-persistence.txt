@@ -1,0 +1,52 @@
+## before
+time: 2026-12-08T23:44:55+07:00
+NAME               IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab09-khoi-api-1   study-assistant-api:0.9   "uvicorn assistant_a…"   api       8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:8000->8000/tcp
+lab09-khoi-ui-1    study-assistant-ui:0.9    "streamlit run ui/ap…"   ui        8 minutes ago   Up 8 minutes             127.0.0.1:8501->8501/tcp
+api container: 143cbfcefdc331b3607114434af3bd62d5f651983a5561a735e8a3305a2bd674
+ui container: 67de8ba4aaef6b188732f9c157d10f52e55a56dad075c41f27de6b1b1e8cbf3f
+mount: lab09-khoi_assistant-data -> /data | user: appuser | health: healthy
+volume created: 2026-12-08T16:36:28Z
+health: {"status":"ok","version":"1.0.0"}
+ui health: ok
+ui->api by service name: 200
+GET /v1/feedback -> 200 [{"request_id": "141eefd6dd93", "rating": 1, "comment": null, "id": 1, "created_at": "2026-12-08T16:44:40.008143"}]
+## docker compose down (no -v)
+ Container lab09-khoi-ui-1 Stopping 
+ Container lab09-khoi-ui-1 Stopped 
+ Container lab09-khoi-ui-1 Removing 
+ Container lab09-khoi-ui-1 Removed 
+ Container lab09-khoi-api-1 Stopping 
+ Container lab09-khoi-api-1 Stopped 
+ Container lab09-khoi-api-1 Removing 
+ Container lab09-khoi-api-1 Removed 
+ Network lab09-khoi_default Removing 
+ Network lab09-khoi_default Removed 
+containers left: 0
+DRIVER    VOLUME NAME
+local     lab09-khoi_assistant-data
+## docker compose up -d
+ Network lab09-khoi_default Creating 
+ Network lab09-khoi_default Creating 
+ Network lab09-khoi_default Created 
+ Network lab09-khoi_default Created 
+ Container lab09-khoi-api-1 Creating 
+ Container lab09-khoi-api-1 Created 
+ Container lab09-khoi-ui-1 Creating 
+ Container lab09-khoi-ui-1 Created 
+ Container lab09-khoi-api-1 Starting 
+ Container lab09-khoi-api-1 Started 
+ Container lab09-khoi-api-1 Waiting 
+ Container lab09-khoi-api-1 Healthy 
+ Container lab09-khoi-ui-1 Starting 
+ Container lab09-khoi-ui-1 Started 
+## after
+time: 2026-12-08T23:45:06+07:00
+NAME               IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab09-khoi-api-1   study-assistant-api:0.9   "uvicorn assistant_a…"   api       7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8000->8000/tcp
+lab09-khoi-ui-1    study-assistant-ui:0.9    "streamlit run ui/ap…"   ui        7 seconds ago   Up 1 second              127.0.0.1:8501->8501/tcp
+api container: 5a38a1be8e2add9998280c720568d52122c317c6c22b7ed3253316a760ba9abf
+ui container: 16fff1d07606b0240fe1238188c37f8c54411f80fc63d378ea638ba5efc91132
+mount: lab09-khoi_assistant-data -> /data | user: appuser | health: healthy
+volume created: 2026-12-08T16:36:28Z
+GET /v1/feedback -> 200 [{"request_id": "141eefd6dd93", "rating": 1, "comment": null, "id": 1, "created_at": "2026-12-08T16:44:40.008143"}]
