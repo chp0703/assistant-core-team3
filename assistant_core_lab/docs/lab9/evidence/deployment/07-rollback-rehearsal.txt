@@ -1,0 +1,23 @@
+## rollback rehearsal
+ Container lab09-khoi-api-1 Recreate 
+ Container lab09-khoi-api-1 Recreated 
+ Container lab09-khoi-ui-1 Recreate 
+ Container lab09-khoi-ui-1 Recreated 
+ Container lab09-khoi-api-1 Starting 
+ Container lab09-khoi-api-1 Started 
+ Container lab09-khoi-api-1 Waiting 
+ Container lab09-khoi-api-1 Healthy 
+ Container lab09-khoi-ui-1 Starting 
+ Container lab09-khoi-ui-1 Started 
+NAME               IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab09-khoi-api-1   study-assistant-api:0.9   "uvicorn assistant_a…"   api       8 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8000->8000/tcp
+lab09-khoi-ui-1    study-assistant-ui:0.9    "streamlit run ui/ap…"   ui        7 seconds ago   Up 1 second              127.0.0.1:8501->8501/tcp
+{"status":"ok","version":"1.0.0"}
+{"answer":"Hello! I can help with offices, fees and rules.","intent":"greeting","sources":[],"degraded":false,"escalate":false,"request_id":"8c442995b26b"}
+GET /v1/feedback -> 200 [{"request_id": "141eefd6dd93", "rating": 1, "comment": null, "id": 1, "created_at": "2026-12-08T16:44:40.008143"}]
+study-assistant-api:0.9 6117331b5fed
+study-assistant-api:3445804 6117331b5fed
+study-assistant-ui:0.9 f1a3597d777f
+study-assistant-ui:3445804 f1a3597d777f
+engine 29.9.2 linux/amd64
+Docker Compose version v5.6.1

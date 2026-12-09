@@ -1,0 +1,31 @@
+docker compose -p lab09-khoi up --build -d   (fresh clone of 3445804; last 30 lines)
+#23 exporting config sha256:5c9e84e0e0d6ce3a48f36b7931ec6346b00a57f36f6e5d7fb5b8bab3afbc8985 done
+#23 exporting attestation manifest sha256:df8797e5ce35e6429889a0a62abf49514cc96e125535e22af93db8733604ee1c done
+#23 exporting manifest list sha256:6117331b5fed03b56645ae6c6737c0677591180b207be8d163f4130d46044780 done
+#23 naming to docker.io/library/study-assistant-api:0.9 done
+#23 unpacking to docker.io/library/study-assistant-api:0.9
+#23 unpacking to docker.io/library/study-assistant-api:0.9 4.8s done
+#23 DONE 20.7s
+
+#24 [api] resolving provenance for metadata file
+#24 DONE 0.0s
+ Image study-assistant-api:0.9 Built 
+ Image study-assistant-ui:0.9 Built 
+ Network lab09-khoi_default Creating 
+ Volume lab09-khoi_assistant-data Creating 
+ Volume lab09-khoi_assistant-data Creating 
+ Network lab09-khoi_default Creating 
+ Volume lab09-khoi_assistant-data Created 
+ Volume lab09-khoi_assistant-data Created 
+ Network lab09-khoi_default Created 
+ Network lab09-khoi_default Created 
+ Container lab09-khoi-api-1 Creating 
+ Container lab09-khoi-api-1 Created 
+ Container lab09-khoi-ui-1 Creating 
+ Container lab09-khoi-ui-1 Created 
+ Container lab09-khoi-api-1 Starting 
+ Container lab09-khoi-api-1 Started 
+ Container lab09-khoi-api-1 Waiting 
+ Container lab09-khoi-api-1 Healthy 
+ Container lab09-khoi-ui-1 Starting 
+ Container lab09-khoi-ui-1 Started 

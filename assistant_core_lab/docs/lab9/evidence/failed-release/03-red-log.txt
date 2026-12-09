@@ -1,0 +1,6 @@
+test	Run unit tests with pytest	2026-12-08T16:46:31.2653212Z >       assert "Goodbye" in service.handle(Message(text="hi")).answer
+test	Run unit tests with pytest	2026-12-08T16:46:31.2653759Z E       AssertionError: assert 'Goodbye' in 'Hello! I can help with offices, fees and rules.'
+test	Run unit tests with pytest	2026-12-08T16:46:31.2659039Z tests/test_my_regressions.py:21: AssertionError
+test	Run unit tests with pytest	2026-12-08T16:46:31.2665145Z FAILED tests/test_my_regressions.py::test_example_greeting_still_works - AssertionError: assert 'Goodbye' in 'Hello! I can help with offices, fees and rules.'
+test	Run unit tests with pytest	2026-12-08T16:46:31.2670053Z 1 failed, 492 passed, 1 warning in 12.26s
+test	Run unit tests with pytest	2026-12-08T16:46:31.9571592Z ##[error]Process completed with exit code 1.
