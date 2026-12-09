@@ -313,6 +313,44 @@ GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `
 - **Part E — Usability Checklist:** `worksheets/usability_checklist.md` (10/10 verified with browser & mobile `390 × 844` evidence).
 - **Homework H1 — Usability Walkthrough & Fix:** `worksheets/user_test_observations.md` (3 real observations), welcome prompt fix (`"Ask one question at a time."` in `ui/logic.py`), and before/after screenshots under `docs/lab7/evidence/`.
 
+## Lab 09 Containers, CI & Deployment
+
+The Lab 09 implementation remains in `assistant_core_lab/`. The Compose setup runs
+the FastAPI service and Streamlit UI as separate containers. The API listens on
+port 8000, the UI on 8501, and the UI reaches the API at `http://api:8000` on the
+Compose network. SQLite data uses the `assistant-data` named volume mounted at
+`/data`.
+
+### Run the Docker demo
+
+From `assistant_core_lab/`, create `.env` from `.env.example` if needed, then
+replace `SESSION_SALT` and `API_ADMIN_KEY` with private random values. Keep `.env`
+untracked; Compose passes it at runtime and overrides the container database URL.
+Use the offline `LLM_PROVIDER=stub`; set `RAG_ENABLED=true` to enable handbook
+answers with citations.
+
+```powershell
+docker compose up --build -d
+docker compose ps
+docker compose down
+```
+
+Open <http://localhost:8501> for the UI and <http://localhost:8000/docs> for the
+API. `docker compose down` preserves feedback in the named volume; `docker compose
+down -v` deletes it. The committed ports bind to loopback for a local demo. There
+is no staging or production deployment, and CI builds images without publishing
+them to a registry.
+
+### Checks and evidence
+
+From `assistant_core_lab/`, the root workflow runs the Lab 09 checker, Ruff, the
+full pytest suite, both existing practice suites, official red-team cases and an
+offline evaluation. Its `docker` job builds both images and smoke-tests the API.
+Run the checker with `python scripts/check_lab9.py`; follow the full command list
+in [`docs/runbook.md`](assistant_core_lab/docs/runbook.md). The latest successful
+main run and rubric traceability are recorded in
+[`docs/lab9/release_verification.md`](assistant_core_lab/docs/lab9/release_verification.md).
+
 ## Lab 08 Testing and Security Work
 
 - **Foundation & Shared Fixtures (`docs/lab8/foundation_contract.md`):** Reference starter materials in `public_materials/lab08/`, shared offline fixtures in `tests/conftest.py`, and API-compatible in-process runner in `redteam/run_redteam.py`.

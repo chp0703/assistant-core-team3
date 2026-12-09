@@ -236,3 +236,11 @@ The additional three tests in the integrated suite belong to the knowledge modul
   integrated full pytest suite **493 passed**; seeded practice **7 passed**;
   Lab 07 warm-up **4 passed**; official red-team **12/12 passed**; internal
   red-team **10/10 passed**; Ruff **passed**.
+
+## 2026-12-09 — Phát (`chp0703`): Lab 09 Final Integration
+
+- Codex assisted with the Lab 09 README, architecture and release-verification
+  updates, and checked the merged PRs and main CI run. The integration report
+  records the verified results, H2 status and remaining release steps.
+- Local Docker daemon access was unavailable; no local image run, push, PR,
+  release tag or LMS submission is claimed.
