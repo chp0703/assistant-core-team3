@@ -62,3 +62,34 @@ Không có interactive REPL. History/stats/save của monolith không được t
 ## Kiểm chứng 23/10/2026
 
 Python 3.12.14, pytest 8.3.3, Ruff 0.6.9, Pydantic 2.9.2. Full suite 121 passed; Ruff toàn package pass. Đây là kết quả Windows local, không thay thế một GitHub Actions run trên commit mới.
+
+## Lab 09 — containers and release flow
+
+```mermaid
+flowchart LR
+    Browser -->|localhost:8501| UI[Streamlit UI container]
+    UI -->|http://api:8000| API[FastAPI API container]
+    API -->|/app/data and packaged prompts| App[Assistant Core and RAG]
+    API -->|SQLite /data/assistant.db| Volume[(assistant-data volume)]
+    Env[Runtime .env] -. settings and secrets .-> API
+    GitHub[GitHub Actions] -->|checker, Ruff, pytest, practice, red-team, eval| Test[test job]
+    Test -->|on success| Docker[docker job: build API and UI, API smoke]
+```
+
+Compose starts the API and UI as separate images. The UI calls the API through
+Compose service DNS (`http://api:8000`); the API listens on port 8000 and the UI
+on port 8501. Host ports bind to loopback for the local demo. The API stores
+SQLite at `/data/assistant.db` in the `assistant-data` named volume, separate
+from packaged handbook and knowledge-base files under `/app/data`.
+
+The images contain application code and dependencies. Runtime configuration,
+including `SESSION_SALT`, comes from the local `.env` and is not built into either
+image. Compose overrides the local SQLite URL with `sqlite:////data/assistant.db`.
+The default provider is the offline stub; RAG is enabled explicitly for the
+handbook demo. CI builds both images for each commit but does not publish them to
+a registry. This repository has local Compose verification only; there is no
+staging or production service.
+
+For the verified test results, independent deployment evidence and known limits,
+see [`lab9/release_verification.md`](lab9/release_verification.md) and the
+[runbook](runbook.md).

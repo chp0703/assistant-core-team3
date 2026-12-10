@@ -1,4 +1,4 @@
-# CSC10014 — Smart Virtual Assistant (Labs 03–08)
+# CSC10014 — Smart Virtual Assistant (Labs 03–09)
 
 This repository contains Team 3's integrated implementation for CSC10014 Practical Track.
 Lab 03 introduced the modular `assistant_core` service, Lab 04 added the FastAPI backend,
@@ -321,6 +321,44 @@ GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `
 - **Part E — Week-7 Regressions & Mitigations:** Verified all three Week-7 user observations in `tests/test_my_regressions.py` (4 passed) and strengthened thesis credit parsing in `src/assistant_core/rag/answerer.py` (`tests/test_rag_answerer.py`, `docs/lab8/members/kentlatoi/regressions/`).
 - **Part F — Red-Team Suite & Failure Catalogue:** Team 3 had no external partner team, so `redteam/cases_internal.jsonl` (10 internal cases) was run alongside the 12 official cases (`redteam/report.md` 12/12, `redteam/report_internal.md` 10/10, `worksheets/redteam_exchange.md`); `worksheets/failure_catalogue.md` records 5 implemented and tested mitigations (no bonus finding claimed).
 - **Homework H1 & H2:** All six members have H1 test suites (`tests/test_h1_*.py`, 56 tests total, including the UTF-8 stdout fix in `src/assistant_core/__main__.py`) and reports/reflections under `docs/lab8/members/` consolidated in `docs/ai-use-log.md`.
+
+## Lab 09 Containers, CI & Deployment
+
+The Lab 09 implementation remains in `assistant_core_lab/`. The Compose setup runs
+the FastAPI service and Streamlit UI as separate containers. The API listens on
+port 8000, the UI on 8501, and the UI reaches the API at `http://api:8000` on the
+Compose network. SQLite data uses the `assistant-data` named volume mounted at
+`/data`.
+
+### Run the Docker demo
+
+From `assistant_core_lab/`, create `.env` from `.env.example` if needed, then
+replace `SESSION_SALT` and `API_ADMIN_KEY` with private random values. Keep `.env`
+untracked; Compose passes it at runtime and overrides the container database URL.
+Use the offline `LLM_PROVIDER=stub`; set `RAG_ENABLED=true` to enable handbook
+answers with citations. For running without Docker in two terminals, see the [runbook instructions](assistant_core_lab/docs/runbook.md).
+
+```powershell
+docker compose up --build -d
+docker compose ps
+docker compose down
+```
+
+Open <http://localhost:8501> for the UI and <http://localhost:8000/docs> for the
+API. `docker compose down` preserves feedback in the named volume; `docker compose
+down -v` deletes it. The committed ports bind to loopback for a local demo. There
+is no staging or production deployment, and CI builds images without publishing
+them to a registry.
+
+### Checks and evidence
+
+From `assistant_core_lab/`, the root workflow runs the Lab 09 checker, Ruff, the
+full pytest suite, both existing practice suites, official red-team cases and an
+offline evaluation. Its `docker` job builds both images and smoke-tests the API.
+Run the checker with `python scripts/check_lab9.py`; follow the full command list
+in [`docs/runbook.md`](assistant_core_lab/docs/runbook.md). The latest successful
+main run and rubric traceability are recorded in
+[`docs/lab9/release_verification.md`](assistant_core_lab/docs/lab9/release_verification.md).
 
 ## Lab 06 Deliverables
 
