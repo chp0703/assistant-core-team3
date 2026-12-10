@@ -1,6 +1,6 @@
 # Lab 09 — final integration verification
 
-**Status:** Phase 7 integration for PR [#112](https://github.com/chp0703/assistant-core-team3/pull/112), branch `feat/lab09-integration-phat`. The original PR head `b80df81` passed [CI run #185](https://github.com/chp0703/assistant-core-team3/actions/runs/48346991118); see the PR Checks tab for the latest run after review fixes. The final merge SHA is intentionally not recorded here to avoid a self-reference.
+**Status:** Phase 7 integration for PR [#112](https://github.com/chp0703/assistant-core-team3/pull/112), branch `feat/lab09-integration-phat`. The review-fix head `368f478c8478a00eba4b2b2a007809c647f87bcf` passed [CI run #186](https://github.com/chp0703/assistant-core-team3/actions/runs/48457521299). The PR's Checks tab shows the latest run for any follow-up documentation update. The final merge SHA is intentionally not recorded here to avoid a self-reference.
 
 ## Merge and source audit
 
@@ -38,6 +38,7 @@ Khôi's independent fresh-clone run used `main` at `3445804`. The application an
 |---|---|
 | Candidate branch / PR | `feat/lab09-integration-phat`, [PR #112](https://github.com/chp0703/assistant-core-team3/pull/112); latest head and checks are shown on the PR |
 | Initial PR candidate | `b80df816c22796509c6728e87fc76d84cf3971bf`; [run #185](https://github.com/chp0703/assistant-core-team3/actions/runs/48346991118) passed `test` and `docker` |
+| Review-fix candidate | `368f478c8478a00eba4b2b2a007809c647f87bcf`; [run #186](https://github.com/chp0703/assistant-core-team3/actions/runs/48457521299) passed `test` and `docker` |
 | Latest main base | [`5980ada98c0b09fa1ab000826de0ae328b05e6de`](https://github.com/chp0703/assistant-core-team3/commit/5980ada98c0b09fa1ab000826de0ae328b05e6de), merge of PR #111 |
 | Latest main CI on that base | [Run #184](https://github.com/chp0703/assistant-core-team3/actions/runs/48288383678), both jobs passed |
 | Imported reference | `584e2d8bcbc882eaf462c623fdd31f356560af4d`, 74 files |
