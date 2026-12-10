@@ -1,4 +1,4 @@
-# CSC10014 — Smart Virtual Assistant (Labs 03–08)
+# CSC10014 — Smart Virtual Assistant (Labs 03–09)
 
 This repository contains Team 3's integrated implementation for CSC10014 Practical Track.
 Lab 03 introduced the modular `assistant_core` service, Lab 04 added the FastAPI backend,
