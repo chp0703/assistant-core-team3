@@ -242,5 +242,5 @@ The additional three tests in the integrated suite belong to the knowledge modul
 - Codex assisted with the Lab 09 README, architecture and release-verification
   updates, and checked the merged PRs and main CI run. The integration report
   records the verified results, H2 status and remaining release steps.
-- Local Docker daemon access was unavailable; no local image run, push, PR,
-  release tag or LMS submission is claimed.
+- The branch was pushed and PR #112 opened. This workstation could not connect
+  to the Docker daemon; no local image run, release tag or LMS submission is claimed.

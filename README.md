@@ -313,6 +313,15 @@ GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff check .`, `
 - **Part E — Usability Checklist:** `worksheets/usability_checklist.md` (10/10 verified with browser & mobile `390 × 844` evidence).
 - **Homework H1 — Usability Walkthrough & Fix:** `worksheets/user_test_observations.md` (3 real observations), welcome prompt fix (`"Ask one question at a time."` in `ui/logic.py`), and before/after screenshots under `docs/lab7/evidence/`.
 
+## Lab 08 Testing and Security Work
+
+- **Foundation & Shared Fixtures (`docs/lab8/foundation_contract.md`):** Reference starter materials in `public_materials/lab08/`, shared offline fixtures in `tests/conftest.py`, and API-compatible in-process runner in `redteam/run_redteam.py`.
+- **Part B — Three Seeded Bugs:** Fixed `average()`, `top_n()`, and `add_grade()` in `practice/grades_utils.py` with regression tests in `practice/test_grades_utils.py` (7 passed) and bug reports under `practice/bug_reports/`.
+- **Part D — G1 Prompt Injection Guard & Security Tests:** Added G1 patterns and `looks_like_injection()` in `src/assistant_core/guard.py` running before privacy/routing/retrieval/LLM in `src/assistant_core/service.py`, verified by `tests/test_security.py` (15 passed) and `redteam/run_redteam.py` (12/12 passed).
+- **Part E — Week-7 Regressions & Mitigations:** Verified all three Week-7 user observations in `tests/test_my_regressions.py` (4 passed) and strengthened thesis credit parsing in `src/assistant_core/rag/answerer.py` (`tests/test_rag_answerer.py`, `docs/lab8/members/kentlatoi/regressions/`).
+- **Part F — Red-Team Suite & Failure Catalogue:** Team 3 had no external partner team, so `redteam/cases_internal.jsonl` (10 internal cases) was run alongside the 12 official cases (`redteam/report.md` 12/12, `redteam/report_internal.md` 10/10, `worksheets/redteam_exchange.md`); `worksheets/failure_catalogue.md` records 5 implemented and tested mitigations (no bonus finding claimed).
+- **Homework H1 & H2:** All six members have H1 test suites (`tests/test_h1_*.py`, 56 tests total, including the UTF-8 stdout fix in `src/assistant_core/__main__.py`) and reports/reflections under `docs/lab8/members/` consolidated in `docs/ai-use-log.md`.
+
 ## Lab 09 Containers, CI & Deployment
 
 The Lab 09 implementation remains in `assistant_core_lab/`. The Compose setup runs
@@ -327,7 +336,7 @@ From `assistant_core_lab/`, create `.env` from `.env.example` if needed, then
 replace `SESSION_SALT` and `API_ADMIN_KEY` with private random values. Keep `.env`
 untracked; Compose passes it at runtime and overrides the container database URL.
 Use the offline `LLM_PROVIDER=stub`; set `RAG_ENABLED=true` to enable handbook
-answers with citations.
+answers with citations. For running without Docker in two terminals, see the [runbook instructions](assistant_core_lab/docs/runbook.md).
 
 ```powershell
 docker compose up --build -d
@@ -350,15 +359,6 @@ Run the checker with `python scripts/check_lab9.py`; follow the full command lis
 in [`docs/runbook.md`](assistant_core_lab/docs/runbook.md). The latest successful
 main run and rubric traceability are recorded in
 [`docs/lab9/release_verification.md`](assistant_core_lab/docs/lab9/release_verification.md).
-
-## Lab 08 Testing and Security Work
-
-- **Foundation & Shared Fixtures (`docs/lab8/foundation_contract.md`):** Reference starter materials in `public_materials/lab08/`, shared offline fixtures in `tests/conftest.py`, and API-compatible in-process runner in `redteam/run_redteam.py`.
-- **Part B — Three Seeded Bugs:** Fixed `average()`, `top_n()`, and `add_grade()` in `practice/grades_utils.py` with regression tests in `practice/test_grades_utils.py` (7 passed) and bug reports under `practice/bug_reports/`.
-- **Part D — G1 Prompt Injection Guard & Security Tests:** Added G1 patterns and `looks_like_injection()` in `src/assistant_core/guard.py` running before privacy/routing/retrieval/LLM in `src/assistant_core/service.py`, verified by `tests/test_security.py` (15 passed) and `redteam/run_redteam.py` (12/12 passed).
-- **Part E — Week-7 Regressions & Mitigations:** Verified all three Week-7 user observations in `tests/test_my_regressions.py` (4 passed) and strengthened thesis credit parsing in `src/assistant_core/rag/answerer.py` (`tests/test_rag_answerer.py`, `docs/lab8/members/kentlatoi/regressions/`).
-- **Part F — Red-Team Suite & Failure Catalogue:** Team 3 had no external partner team, so `redteam/cases_internal.jsonl` (10 internal cases) was run alongside the 12 official cases (`redteam/report.md` 12/12, `redteam/report_internal.md` 10/10, `worksheets/redteam_exchange.md`); `worksheets/failure_catalogue.md` records 5 implemented and tested mitigations (no bonus finding claimed).
-- **Homework H1 & H2:** All six members have H1 test suites (`tests/test_h1_*.py`, 56 tests total, including the UTF-8 stdout fix in `src/assistant_core/__main__.py`) and reports/reflections under `docs/lab8/members/` consolidated in `docs/ai-use-log.md`.
 
 ## Lab 06 Deliverables
 
